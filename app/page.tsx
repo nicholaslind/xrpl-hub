@@ -29,7 +29,7 @@ export default function HomePage() {
               Amendment board
             </Link>
             <a
-              href="https://faucet.altnet.rippletest.net/"
+              href="https://xrpl.org/resources/dev-tools/xrp-faucets"
               className="rounded-md border border-white/15 px-4 py-2.5 text-sm text-mist-50 hover:border-white/30"
             >
               Testnet faucet

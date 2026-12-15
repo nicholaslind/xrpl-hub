@@ -117,7 +117,7 @@ print(drops_to_xrp(drops))
     id: "payment",
     title: "Send a payment",
     description:
-      "Same flow as Quick Start: fund from the testnet faucet, autofill, submit and wait. 10 XRP is an integer, so xrp_to_drops takes an int. Fractional XRP in Python should be a Decimal. See Gotchas.",
+      "Same flow as Quick Start: fundWallet or generate_faucet_wallet, then autofill and submit. Browser faucet: https://xrpl.org/resources/dev-tools/xrp-faucets. 10 XRP is an integer, so xrp_to_drops takes an int. Fractional XRP in Python should be a Decimal. See Gotchas.",
     javascript: `import { Client, xrpToDrops } from "xrpl";
 
 const client = new Client("wss://s.altnet.rippletest.net:51233");

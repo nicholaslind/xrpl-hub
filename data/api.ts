@@ -17,11 +17,18 @@ export type ApiGroup = {
   methods: ApiMethod[];
 };
 
-function method(folder: string, name: string, summary: string, common = false, note?: string): ApiMethod {
+function method(
+  folder: string,
+  name: string,
+  summary: string,
+  common = false,
+  note?: string,
+  docs?: string,
+): ApiMethod {
   return {
     name,
     summary,
-    docs: `${ROOT}/${folder}/${name}`,
+    docs: docs ?? `${ROOT}/${folder}/${name}`,
     common,
     note,
   };
@@ -66,8 +73,8 @@ export const apiGroups: ApiGroup[] = [
       method("transaction-methods", "submit_multisigned", "Relay a transaction that already carries multi-signatures.", true),
       method("transaction-methods", "tx", "Look up a transaction by hash across ledgers the server has.", true),
       method("transaction-methods", "transaction_entry", "Look up a transaction inside one ledger version."),
-      method("transaction-methods", "sign", "Server-side signing. Admin-only by default.", false, "Admin-only unless public signing is enabled."),
-      method("transaction-methods", "sign_for", "Server-side multi-sign contribution. Admin-only by default.", false, "Admin-only unless public signing is enabled."),
+      method("transaction-methods", "sign", "Server-side signing. Admin-only by default.", false, "Admin-only unless public signing is enabled. The docs index lists it; there is no separate sign page.", ROOT),
+      method("transaction-methods", "sign_for", "Server-side multi-sign contribution. Admin-only by default.", false, "Admin-only unless public signing is enabled. The docs index lists it; there is no separate sign_for page.", ROOT),
     ],
   },
   {
@@ -90,7 +97,7 @@ export const apiGroups: ApiGroup[] = [
     intro: "channel_authorize asks the server to sign a claim and is admin-only by default. xrpl.js authorizeChannel signs locally instead.",
     methods: [
       method("payment-channel-methods", "channel_verify", "Check a claim signature against a channel and amount."),
-      method("payment-channel-methods", "channel_authorize", "Ask the server to sign a claim.", false, "Admin-only unless public signing is enabled. Do not send it a seed from an app."),
+      method("payment-channel-methods", "channel_authorize", "Ask the server to sign a claim.", false, "Admin-only unless public signing is enabled. Do not send it a seed from an app. The docs index lists it; there is no separate page.", ROOT),
     ],
   },
   {

@@ -51,7 +51,7 @@ const client = new Client("wss://s.altnet.rippletest.net:51233");
 await client.connect();
 const { wallet } = await client.fundWallet();
 
-const inner = (destination: string, xrp: string) => ({
+const inner = (destination, xrp) => ({
   RawTransaction: {
     TransactionType: "Payment",
     Account: wallet.address,
