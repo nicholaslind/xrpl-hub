@@ -66,7 +66,7 @@ export default function OffersPage() {
 
       <p className="mt-8 text-sm text-mist-400">
         Pool trades are on the <Link href="/amm/" className="text-mist-100 underline decoration-white/20 underline-offset-4">AMM page</Link>.
-        MPT amounts are not a DEX asset until MPTokensV2, which is not enabled.
+        MPT amounts are not a DEX asset. MPTokensV2 is not supported and not enabled.
       </p>
     </article>
   );

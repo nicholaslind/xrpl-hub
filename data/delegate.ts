@@ -44,15 +44,13 @@ submit_and_wait(autofill(grant, client), client, wallet, autofill=False)
       "Account is the account that granted permission. Delegate is the granted account, and that account's key signs. The delegate wallet is not rebuilt with masterAddress. masterAddress is for a regular key. Here the signer is a different account, named in the Delegate field.",
     javascript: `import { xrpToDrops } from "xrpl";
 
-const tx = {
+const prepared = await client.autofill({
   TransactionType: "Payment",
   Account: wallet.address,
   Delegate: delegate.address,
   Destination: destination,
   Amount: xrpToDrops("1"),
-};
-
-const prepared = await client.autofill(tx);
+});
 await client.submitAndWait(prepared, { wallet: delegate, autofill: false });
 `,
     python: `from xrpl.models.transactions import Payment

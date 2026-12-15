@@ -59,6 +59,11 @@ export const ledgerGroups: LedgerGroup[] = [
         fields: "Owner, Sponsee, FeeAmount, MaxFee, RemainingOwnerCount",
         meaning: "A sponsor covering fee or reserve for a sponsee.",
       },
+      {
+        type: "PermissionedDomain",
+        fields: "Owner, Sequence, AcceptedCredentials",
+        meaning: "A domain whose accepted credentials gate permissioned trading. Exported by xrpl.js 5.3.0 and listed in LEDGER_ENTRY_TYPES.",
+      },
     ],
   },
   {
@@ -111,8 +116,8 @@ export const ledgerGroups: LedgerGroup[] = [
       },
       {
         type: "NFTokenOffer",
-        fields: "Owner, Amount, Flags, Destination, Expiration",
-        meaning: "A buy or sell offer. The ledger index of this object is what NFTokenAcceptOffer and NFTokenCancelOffer take, not the NFTokenID.",
+        fields: "Owner, NFTokenID, Amount, Flags, Destination, Expiration",
+        meaning: "A buy or sell offer. NFTokenID is the token. The ledger index of this object is what NFTokenAcceptOffer and NFTokenCancelOffer take, not the NFTokenID.",
       },
     ],
   },
@@ -137,7 +142,7 @@ export const ledgerGroups: LedgerGroup[] = [
       {
         type: "Vault",
         fields: "Owner, Account, Asset, ShareMPTID, WithdrawalPolicy, AssetsTotal, AssetsAvailable",
-        meaning: "Defined in xrpl.js 5.3.0. The lending protocol that uses it is delayed as of Dec 15, 2026, with no activation date. Vault.LedgerIndex is a field on this object, not a ledger entry type.",
+        meaning: "Defined in xrpl.js 5.3.0. SingleAssetVault and LendingProtocol were supported and not enabled on 2026-12-15. Vault.LedgerIndex is a field on this object, not a ledger entry type.",
         note: "Not live",
       },
       {
@@ -159,18 +164,21 @@ export const ledgerGroups: LedgerGroup[] = [
     entries: [
       {
         type: "Bridge",
-        fields: "Account, XChainBridge, XChainClaimID, SignatureReward, MinAccountCreateAmount",
-        meaning: "The door account's bridge definition for an XChain bridge.",
+        fields: "Account, XChainBridge, XChainClaimID, XChainAccountCreateCount, XChainAccountClaimCount, SignatureReward, MinAccountCreateAmount",
+        meaning: "The door account's bridge definition. In xrpl.js 5.3.0. Absent from LEDGER_ENTRY_TYPES in the xrpl.js main definitions.json fetched 2026-12-15. XChainBridge is not enabled.",
+        note: "Not on current main codec",
       },
       {
         type: "XChainOwnedClaimID",
-        fields: "Account, XChainBridge, XChainClaimID, Amount, Destination, OtherChainSource",
-        meaning: "A claim id the door account owns, waiting on attestations.",
+        fields: "Account, XChainBridge, XChainClaimID, OtherChainSource, XChainClaimAttestations, SignatureReward",
+        meaning: "A claim id the door account owns. Amount and Destination sit inside each XChainClaimAttestation, not on this object. Same codec note as Bridge.",
+        note: "Not on current main codec",
       },
       {
         type: "XChainOwnedCreateAccountClaimID",
-        fields: "Account, XChainBridge, XChainAccountCreateCount, Amount, Destination",
-        meaning: "A create-account claim id owned by the door account.",
+        fields: "Account, XChainBridge, XChainAccountCreateCount, XChainCreateAccountAttestations",
+        meaning: "A create-account claim id. Amount and Destination sit inside each attestation, not on this object. Same codec note as Bridge.",
+        note: "Not on current main codec",
       },
     ],
   },
@@ -189,18 +197,18 @@ export const ledgerGroups: LedgerGroup[] = [
       },
       {
         type: "FeeSettings",
-        fields: "Flags",
-        meaning: "Singleton fee schedule: the base transaction cost and the reserve. Read it with the fee and server_state methods rather than assuming 1 XRP and 0.2 XRP forever.",
+        fields: "BaseFeeDrops, ReserveBaseDrops, ReserveIncrementDrops, Flags",
+        meaning: "Singleton fee schedule. The current shape uses the drops fields. The codec also still lists the legacy BaseFee, ReferenceFeeUnits, ReserveBase, and ReserveIncrement. Read it with server_state rather than assuming 1 XRP and 0.2 XRP forever.",
       },
       {
         type: "LedgerHashes",
-        fields: "Hashes, LastLedgerSequence, Flags",
-        meaning: "A skip list of prior ledger hashes.",
+        fields: "Hashes, FirstLedgerSequence, LastLedgerSequence, Flags",
+        meaning: "A skip list of prior ledger hashes. FirstLedgerSequence is deprecated on mainnet for new entries; the field is still on the object.",
       },
       {
         type: "NegativeUNL",
-        fields: "DisabledValidators, PublicKey, FirstLedgerSequence",
-        meaning: "Validators currently on the negative UNL.",
+        fields: "DisabledValidators, ValidatorToDisable, ValidatorToReEnable, Flags",
+        meaning: "Validators on the negative UNL. PublicKey and FirstLedgerSequence are nested inside each DisabledValidator, not fields of NegativeUNL itself.",
       },
     ],
   },

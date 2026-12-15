@@ -7,10 +7,6 @@ export type NftGotcha = {
   right?: Snippet[];
 };
 
-const submitJs = `const prepared = await client.autofill(tx);
-const result = await client.submitAndWait(prepared, { wallet, autofill: false });
-console.log(result.result.meta.TransactionResult);`;
-
 export const nftSteps = [
   {
     id: "mint",
@@ -23,16 +19,14 @@ const client = new Client("wss://s.altnet.rippletest.net:51233");
 await client.connect();
 const { wallet } = await client.fundWallet();
 
-const tx = {
+const prepared = await client.autofill({
   TransactionType: "NFTokenMint",
   Account: wallet.address,
   NFTokenTaxon: 0,
   Flags: NFTokenMintFlags.tfTransferable | NFTokenMintFlags.tfBurnable,
   TransferFee: 1000,
   URI: convertStringToHex("xrpl-hub-sample"),
-};
-
-const prepared = await client.autofill(tx);
+});
 const result = await client.submitAndWait(prepared, { wallet, autofill: false });
 const nftokenID = getNFTokenID(result.result.meta);
 console.log(nftokenID);
@@ -65,14 +59,17 @@ print(get_nftoken_id(response.result["meta"]))
       "A sell offer sets tfSellNFToken and must omit Owner. The signer is the owner. Amount is what the seller wants. Amount can be \"0\" drops only on a sell offer, which gives the token away. Destination limits who may accept.",
     javascript: `import { NFTokenCreateOfferFlags, xrpToDrops } from "xrpl";
 
-const tx = {
+const prepared = await client.autofill({
   TransactionType: "NFTokenCreateOffer",
   Account: wallet.address,
   NFTokenID: nftokenID,
   Amount: xrpToDrops("10"),
   Flags: NFTokenCreateOfferFlags.tfSellNFToken,
-};
-${submitJs}
+});
+const result = await client.submitAndWait(prepared, { wallet, autofill: false });
+const meta = result.result.meta;
+if (typeof meta === "string" || meta == null) throw new Error("no metadata");
+console.log(meta.TransactionResult);
 `,
     python: `from xrpl.models.transactions import NFTokenCreateOffer, NFTokenCreateOfferFlag
 from xrpl.transaction import autofill, submit_and_wait
@@ -240,7 +237,9 @@ export const nftGotchas: NftGotcha[] = [
       {
         lang: "javascript",
         label: "xrpl.js",
-        code: `URI: "https://example.com/nft.json",`,
+        code: `const fields = {
+  URI: "https://example.com/nft.json",
+};`,
       },
       {
         lang: "python",
@@ -254,7 +253,9 @@ export const nftGotchas: NftGotcha[] = [
         label: "xrpl.js",
         code: `import { convertStringToHex } from "xrpl";
 
-URI: convertStringToHex("xrpl-hub-sample"),`,
+const fields = {
+  URI: convertStringToHex("xrpl-hub-sample"),
+};`,
       },
       {
         lang: "python",
@@ -274,38 +275,38 @@ uri=str_to_hex("xrpl-hub-sample"),`,
         lang: "javascript",
         label: "xrpl.js",
         code: `// Sell offer that also sets Owner.
-{
+const offer = {
   TransactionType: "NFTokenCreateOffer",
   Account: wallet.address,
   NFTokenID: nftokenID,
   Owner: wallet.address,
   Amount: xrpToDrops("10"),
   Flags: NFTokenCreateOfferFlags.tfSellNFToken,
-}`,
+};`,
       },
     ],
     right: [
       {
         lang: "javascript",
         label: "xrpl.js · sell",
-        code: `{
+        code: `const offer = {
   TransactionType: "NFTokenCreateOffer",
   Account: wallet.address,
   NFTokenID: nftokenID,
   Amount: xrpToDrops("10"),
   Flags: NFTokenCreateOfferFlags.tfSellNFToken,
-}`,
+};`,
       },
       {
         lang: "javascript",
         label: "xrpl.js · buy",
-        code: `{
+        code: `const offer = {
   TransactionType: "NFTokenCreateOffer",
   Account: buyer.address,
   NFTokenID: nftokenID,
   Owner: ownerAddress,
   Amount: xrpToDrops("12"),
-}`,
+};`,
       },
     ],
   },
@@ -317,8 +318,10 @@ uri=str_to_hex("xrpl-hub-sample"),`,
       {
         lang: "javascript",
         label: "xrpl.js",
-        code: `Flags: NFTokenMintFlags.tfTransferable | NFTokenMintFlags.tfBurnable,
-TransferFee: 1000,`,
+        code: `const mint = {
+  Flags: NFTokenMintFlags.tfTransferable | NFTokenMintFlags.tfBurnable,
+  TransferFee: 1000,
+};`,
       },
       {
         lang: "python",

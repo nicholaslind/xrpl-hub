@@ -17,7 +17,9 @@ const prepared = await client.autofill({
   Data: convertStringToHex("public-attestation"),
 });
 const result = await client.submitAndWait(prepared, { wallet, autofill: false });
-console.log(result.result.meta.TransactionResult);
+const meta = result.result.meta;
+if (typeof meta === "string" || meta == null) throw new Error("no metadata");
+console.log(meta.TransactionResult);
 await client.disconnect();
 `,
     python: `from xrpl.clients import JsonRpcClient

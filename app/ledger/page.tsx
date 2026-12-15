@@ -14,7 +14,7 @@ export default function LedgerPage() {
       <PageHeader
         eyebrow="Reference"
         title="Ledger objects"
-        lede="Every ledger entry type exported by xrpl.js 5.3.0. The fields are the ones on those types. LedgerIndex, NFToken, and MPTokenMint are not entry types."
+        lede="Every ledger entry type in xrpl.js 5.3.0, including PermissionedDomain. Fields are ones that belong to that object in the 5.3.0 codec and on xrpl.org. The xrpl.js main definitions.json fetched 2026-12-15 drops Bridge and the two XChain claim-id types, and adds TransactionProposal, which 5.3.0 does not export. LedgerIndex, NFToken, and MPTokenMint are not entry types."
       />
 
       <ul className="grid gap-3 md:grid-cols-3">

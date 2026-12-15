@@ -27,7 +27,7 @@ const { wallet } = await client.fundWallet();
 const { wallet: signerA } = await client.fundWallet();
 const { wallet: signerB } = await client.fundWallet();
 
-const tx = {
+const prepared = await client.autofill({
   TransactionType: "SignerListSet",
   Account: wallet.address,
   SignerQuorum: 2,
@@ -35,9 +35,7 @@ const tx = {
     { SignerEntry: { Account: signerA.address, SignerWeight: 1 } },
     { SignerEntry: { Account: signerB.address, SignerWeight: 1 } },
   ],
-};
-
-const prepared = await client.autofill(tx);
+});
 await client.submitAndWait(prepared, { wallet, autofill: false });
 await client.disconnect();
 `,
@@ -69,19 +67,19 @@ submit_and_wait(autofill(signer_list, client), client, wallet, autofill=False)
       "The transaction Account is the multisig account. Each signer signs with their own key and multisign set. They do not put the multisig address in masterAddress. Pass the signer count to autofill so the fee covers every signature. xrpl.js multisign() takes the signed blobs and returns one signed blob. xrpl-py multisign() takes the prepared transaction plus the signed copies, then submit() sends the combined transaction. submit_multisigned is the RPC name.",
     javascript: `import { multisign, xrpToDrops } from "xrpl";
 
-const tx = {
+const prepared = await client.autofill({
   TransactionType: "Payment",
   Account: wallet.address,
   Destination: destination,
   Amount: xrpToDrops("1"),
-};
-
-const prepared = await client.autofill(tx, 2);
+}, 2);
 const signedA = signerA.sign(prepared, true);
 const signedB = signerB.sign(prepared, true);
 const blob = multisign([signedA.tx_blob, signedB.tx_blob]);
 const result = await client.submitAndWait(blob);
-console.log(result.result.meta.TransactionResult);
+const meta = result.result.meta;
+if (typeof meta === "string" || meta == null) throw new Error("no metadata");
+console.log(meta.TransactionResult);
 `,
     python: `from xrpl.models.transactions import Payment
 from xrpl.transaction import autofill, multisign, sign, submit
@@ -113,13 +111,11 @@ const signer = new Wallet(regular.publicKey, regular.privateKey, {
   masterAddress: wallet.address,
 });
 
-const tx = {
+const prepared = await client.autofill({
   TransactionType: "SetRegularKey",
   Account: wallet.address,
   RegularKey: regular.address,
-};
-
-const prepared = await client.autofill(tx);
+});
 await client.submitAndWait(prepared, { wallet, autofill: false });
 `,
     python: `from xrpl.models.transactions import SetRegularKey
@@ -155,12 +151,11 @@ export const blackhole: { summary: string; wrong: Snippet[]; right: Snippet[] } 
       label: "xrpl.js",
       code: `import { AccountSetAsfFlags } from "xrpl";
 
-const tx = {
+await client.submitAndWait(await client.autofill({
   TransactionType: "AccountSet",
   Account: wallet.address,
   SetFlag: AccountSetAsfFlags.asfDisableMaster,
-};
-await client.submitAndWait(await client.autofill(tx), { wallet, autofill: false });`,
+}), { wallet, autofill: false });`,
     },
     {
       lang: "python",
@@ -188,12 +183,12 @@ submit_and_wait(
       code: `import { AccountSetAsfFlags } from "xrpl";
 
 // signer was built with masterAddress: wallet.address, after SetRegularKey.
-const tx = {
+
+const prepared = await client.autofill({
   TransactionType: "AccountSet",
   Account: wallet.address,
   SetFlag: AccountSetAsfFlags.asfDisableMaster,
-};
-const prepared = await client.autofill(tx);
+});
 await client.submitAndWait(prepared, { wallet: signer, autofill: false });`,
     },
     {
