@@ -23,7 +23,7 @@ export default function AboutPage() {
         <h2 className="text-lg font-medium text-mist-50">What is on the hub</h2>
         <ul className="mt-3 space-y-2 text-sm text-mist-300">
           {nav.map((item) => (
-            <li key={item.href}
+            <li key={item.href}>
               <Link href={item.href} className="text-mist-50 underline decoration-white/20 underline-offset-4">
                 {item.label}
               </Link>
