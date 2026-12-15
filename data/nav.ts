@@ -83,6 +83,11 @@ export const navGroups: NavGroup[] = [
         description: "Ledger entry types and the fields builders actually read.",
       },
       {
+        href: "/api/",
+        label: "API methods",
+        description: "Public WebSocket and JSON-RPC methods, grouped.",
+      },
+      {
         href: "/amendments/",
         label: "Amendments",
         description: "Validator votes and what each amendment means for builders.",

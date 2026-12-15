@@ -169,4 +169,10 @@ export const sections = [
     title: "Ledger objects",
     text: "AccountRoot, RippleState, Offer, AMM, escrow, checks, NFTokenPage, MPT entries, and the network singletons.",
   },
+  {
+    index: "16",
+    href: "/api/",
+    title: "API methods",
+    text: "Account, ledger, transaction, path, subscription, and server commands, with the common ones marked.",
+  },
 ] as const;

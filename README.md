@@ -65,6 +65,14 @@ Edit the TypeScript files in `data/`. Do not paste facts into components.
 | `data/tools.ts` | Faucets, explorers, starters, office hours |
 | `data/community.ts` | Discord channels, GitHub orgs, academy, grants |
 | `data/about.ts` | About copy and the sponsorship placeholder |
+| `data/nfts.ts` | NFT lifecycle, flags, and gotchas |
+| `data/amm.ts` | AMM create, deposit, withdraw, swaps, LP tokens |
+| `data/escrow.ts` | Escrow, payment channels, and checks |
+| `data/accounts.ts` | Signer lists, multi-sign, regular keys, AccountSet |
+| `data/mpt.ts` | MPT issuance, authorize, and Payment |
+| `data/confidential.ts` | Confidential-transfer status and Batch |
+| `data/ledger.ts` | Ledger entry types |
+| `data/api.ts` | Public API method index |
 
 Where a library version was not provided, the table says `see repo`. Do not invent versions, vote counts, or URLs.
 
@@ -81,3 +89,11 @@ After editing, run `npm run build` and check the page that reads that file.
 7. `/tools/` Tools
 8. `/community/` Community
 9. `/about/` About
+10. `/nfts/` NFTs
+11. `/amm/` AMM
+12. `/escrow/` Escrow, payment channels, and checks
+13. `/accounts/` Multi-sig and account settings
+14. `/mpt/` MPT walkthrough
+15. `/confidential/` Confidential transfers and batch
+16. `/ledger/` Ledger objects
+17. `/api/` API methods
