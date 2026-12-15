@@ -57,6 +57,11 @@ export const navGroups: NavGroup[] = [
         description: "TicketCreate and TicketSequence with Sequence 0.",
       },
       {
+        href: "/deposit-preauth/",
+        label: "Deposit auth",
+        description: "asfDepositAuth and DepositPreauth, including credentials.",
+      },
+      {
         href: "/amm/",
         label: "AMM",
         description: "Create a pool, deposit, withdraw, and swap without an AMMSwap transaction.",

@@ -146,6 +146,12 @@ export const sections = [
     text: "TicketCreate reserves sequence numbers. Later transactions set TicketSequence and Sequence 0 so they can land out of order.",
   },
   {
+    index: "24",
+    href: "/deposit-preauth/",
+    title: "Deposit preauth",
+    text: "asfDepositAuth plus DepositPreauth for one address or for a credential. Both amendments are enabled.",
+  },
+  {
     index: "10",
     href: "/amm/",
     title: "AMM",
