@@ -5,6 +5,9 @@ import { amendmentTeaser, heroSnippet, officialResources, paths, sections } from
 export default function HomePage() {
   return (
     <div>
+      <p className="text-center font-mono text-xs text-mist-500">
+        Donation — <span className="text-mist-300">rJMxqGCr7JapJDA7T9BvpHK61wcX2BA7S3</span>
+      </p>
       <section className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-signal">XRPL Developer Hub</p>
@@ -35,9 +38,6 @@ export default function HomePage() {
               Testnet faucet
             </a>
           </div>
-          <p className="mt-6 text-center font-mono text-xs text-mist-500">
-            Donation — <span className="text-mist-300">rJMxqGCr7JapJDA7T9BvpHK61wcX2BA7S3</span>
-          </p>
         </div>
         <CodeBlock code={heroSnippet} lang="javascript" label="testnet · fundWallet" />
       </section>
@@ -103,7 +103,7 @@ export default function HomePage() {
         </h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {officialResources.map((resource) => (
-            <li key={resource.href}>
+            <li key={resource.href}
               <a
                 href={resource.href}
                 className="block h-full rounded-xl border border-white/10 p-4 hover:border-white/25"
