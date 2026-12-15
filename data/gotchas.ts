@@ -829,63 +829,47 @@ print(wallet.address)
     summary:
       "Issued-currency precision and illegal flag combinations fail preflight validation. The transaction never gets as far as the ledger.",
     body: [
-      "xrpl-py caps issued-currency precision at 16 significant digits. A binary float string such as (1 / 3).toString() is both imprecise and likely over that cap. Send a decimal string. Separately, NFTokenMint.transfer_fee / TransferFee is rejected unless tfTransferable is set. xrpl.js runs validate when the wallet signs. xrpl-py raises from the model before submit_and_wait sends anything.",
+      "Issued-currency amounts are strings with at most 16 significant digits. xrpl.js encode and xrpl-py's codec both throw \"Decimal precision out of range\" while building the signed blob, so the transaction is never submitted. (0.1 + 0.2).toString() is \"0.30000000000000004\", which is over that cap. Flag combinations the ledger rejects fail the same preflight and come back as tem codes: not in the ledger, no fee.",
     ],
     wrong: [
       {
         lang: "javascript",
-        label: "xrpl.js · amount",
+        label: "xrpl.js",
         code: `Amount: {
   currency: "USD",
   issuer: issuer.address,
-  value: (1 / 3).toString(),
+  value: (0.1 + 0.2).toString(),
+  // "0.30000000000000004" — encode throws before submit
 }`,
       },
       {
-        lang: "javascript",
-        label: "xrpl.js · flags",
-        code: `const prepared = await client.autofill({
-  TransactionType: "NFTokenMint",
-  Account: wallet.address,
-  NFTokenTaxon: 0,
-  TransferFee: 1000,
-  // TransferFee without tfTransferable fails preflight.
-});`,
+        lang: "python",
+        label: "xrpl-py",
+        code: `amount = IssuedCurrencyAmount(
+    currency="USD",
+    issuer=issuer.address,
+    value=str(0.1 + 0.2),
+)
+# Codec raises Decimal precision out of range before submit.`,
       },
     ],
     right: [
       {
         lang: "javascript",
-        label: "xrpl.js · amount",
+        label: "xrpl.js",
         code: `Amount: {
   currency: "USD",
   issuer: issuer.address,
-  value: "0.3333333333333333",
+  value: "0.3",
 }`,
       },
       {
-        lang: "javascript",
-        label: "xrpl.js · flags",
-        code: `import { NFTokenMintFlags } from "xrpl";
-
-const prepared = await client.autofill({
-  TransactionType: "NFTokenMint",
-  Account: wallet.address,
-  NFTokenTaxon: 0,
-  Flags: NFTokenMintFlags.tfTransferable,
-  TransferFee: 1000,
-});`,
-      },
-      {
         lang: "python",
-        label: "xrpl-py · flags",
-        code: `from xrpl.models.transactions import NFTokenMint, NFTokenMintFlag
-
-mint = NFTokenMint(
-    account=wallet.address,
-    nftoken_taxon=0,
-    flags=NFTokenMintFlag.TF_TRANSFERABLE,
-    transfer_fee=1000,
+        label: "xrpl-py",
+        code: `amount = IssuedCurrencyAmount(
+    currency="USD",
+    issuer=issuer.address,
+    value="0.3",
 )`,
       },
     ],

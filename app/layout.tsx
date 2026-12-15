@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <SiteHeader />
-        <main id="content" className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
+        <main id="content" className="mx-auto min-w-0 max-w-6xl px-5 py-10 sm:py-14">
           {children}
         </main>
         <SiteFooter />
