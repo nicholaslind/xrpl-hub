@@ -103,7 +103,7 @@ export default function HomePage() {
         </h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {officialResources.map((resource) => (
-            <li key={resource.href}
+            <li key={resource.href}>
               <a
                 href={resource.href}
                 className="block h-full rounded-xl border border-white/10 p-4 hover:border-white/25"
