@@ -133,4 +133,10 @@ export const sections = [
     title: "NFTs",
     text: "NFTokenMint through burn, brokered sales, transfer fees, and the hex-URI gotcha. Tokens live on NFTokenPage, not their own ledger entry.",
   },
+  {
+    index: "10",
+    href: "/amm/",
+    title: "AMM",
+    text: "AMMCreate, AMMDeposit, AMMWithdraw, and swaps via Payment or OfferCreate. MPTs still cannot trade in AMM pools.",
+  },
 ] as const;

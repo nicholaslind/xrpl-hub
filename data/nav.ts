@@ -46,6 +46,11 @@ export const navGroups: NavGroup[] = [
         label: "NFTs",
         description: "Mint, offer, accept, broker, burn, and the URI and flag gotchas.",
       },
+      {
+        href: "/amm/",
+        label: "AMM",
+        description: "Create a pool, deposit, withdraw, and swap without an AMMSwap transaction.",
+      },
     ],
   },
   {
