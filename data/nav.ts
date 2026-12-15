@@ -51,6 +51,11 @@ export const navGroups: NavGroup[] = [
         label: "AMM",
         description: "Create a pool, deposit, withdraw, and swap without an AMMSwap transaction.",
       },
+      {
+        href: "/escrow/",
+        label: "Escrow & channels",
+        description: "Escrow, payment channels, and checks.",
+      },
     ],
   },
   {

@@ -139,4 +139,10 @@ export const sections = [
     title: "AMM",
     text: "AMMCreate, AMMDeposit, AMMWithdraw, and swaps via Payment or OfferCreate. MPTs still cannot trade in AMM pools.",
   },
+  {
+    index: "11",
+    href: "/escrow/",
+    title: "Escrow, channels, checks",
+    text: "Time-based and condition-based escrow, payment channel create/fund/claim, and CheckCreate, CheckCash, CheckCancel.",
+  },
 ] as const;
