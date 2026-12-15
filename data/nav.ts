@@ -78,6 +78,11 @@ export const navGroups: NavGroup[] = [
     label: "Reference",
     items: [
       {
+        href: "/ledger/",
+        label: "Ledger objects",
+        description: "Ledger entry types and the fields builders actually read.",
+      },
+      {
         href: "/amendments/",
         label: "Amendments",
         description: "Validator votes and what each amendment means for builders.",

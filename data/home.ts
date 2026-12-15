@@ -163,4 +163,10 @@ export const sections = [
     title: "Confidential & batch",
     text: "Confidential transfers are open for voting and not enabled. fixBatchV1_2 has been enabled since Oct 9, 2026.",
   },
+  {
+    index: "15",
+    href: "/ledger/",
+    title: "Ledger objects",
+    text: "AccountRoot, RippleState, Offer, AMM, escrow, checks, NFTokenPage, MPT entries, and the network singletons.",
+  },
 ] as const;
