@@ -4,45 +4,117 @@ export type NavItem = {
   description: string;
 };
 
-export const nav: NavItem[] = [
+export type NavGroup = {
+  id: string;
+  label: string;
+  items: NavItem[];
+};
+
+export const navGroups: NavGroup[] = [
   {
-    href: "/quick-start/",
-    label: "Quick Start",
-    description: "Install an SDK, fund a testnet wallet, send a payment.",
+    id: "start",
+    label: "Start",
+    items: [
+      {
+        href: "/quick-start/",
+        label: "Quick Start",
+        description: "Install an SDK, fund a testnet wallet, send a payment.",
+      },
+      {
+        href: "/sdks/",
+        label: "SDKs",
+        description: "Client libraries, install commands, versions, and repos.",
+      },
+      {
+        href: "/samples/",
+        label: "Samples",
+        description: "Official samples plus embedded examples for the first five flows.",
+      },
+      {
+        href: "/gotchas/",
+        label: "Gotchas",
+        description: "Fifteen integration traps, with wrong code and right code.",
+      },
+    ],
   },
   {
-    href: "/sdks/",
-    label: "SDKs",
-    description: "Client libraries, install commands, versions, and repos.",
+    id: "build",
+    label: "Build",
+    items: [
+      {
+        href: "/nfts/",
+        label: "NFTs",
+        description: "Mint, offer, accept, broker, burn, and the URI and flag gotchas.",
+      },
+      {
+        href: "/amm/",
+        label: "AMM",
+        description: "Create a pool, deposit, withdraw, and swap without an AMMSwap transaction.",
+      },
+      {
+        href: "/escrow/",
+        label: "Escrow & channels",
+        description: "Escrow, payment channels, and checks.",
+      },
+      {
+        href: "/accounts/",
+        label: "Accounts",
+        description: "Signer lists, multi-signing, regular keys, and AccountSet.",
+      },
+      {
+        href: "/mpt/",
+        label: "MPT",
+        description: "Issuance, authorize, and Payment. There is no MPTokenMint.",
+      },
+      {
+        href: "/confidential/",
+        label: "Confidential & batch",
+        description: "Confidential transfers are not live. Batch has been enabled since Oct 9, 2026.",
+      },
+    ],
   },
   {
-    href: "/samples/",
-    label: "Samples",
-    description: "Official samples plus embedded examples for the first five flows.",
+    id: "reference",
+    label: "Reference",
+    items: [
+      {
+        href: "/ledger/",
+        label: "Ledger objects",
+        description: "Ledger entry types and the fields builders actually read.",
+      },
+      {
+        href: "/api/",
+        label: "API methods",
+        description: "Public WebSocket and JSON-RPC methods, grouped.",
+      },
+      {
+        href: "/amendments/",
+        label: "Amendments",
+        description: "Validator votes and what each amendment means for builders.",
+      },
+    ],
   },
   {
-    href: "/gotchas/",
-    label: "Gotchas",
-    description: "Fifteen integration traps, with wrong code and right code.",
-  },
-  {
-    href: "/amendments/",
-    label: "Amendments",
-    description: "Validator votes and what each amendment means for builders.",
-  },
-  {
-    href: "/tools/",
-    label: "Tools",
-    description: "Faucets, explorers, senders, starters, and office hours.",
-  },
-  {
-    href: "/community/",
-    label: "Community",
-    description: "Discord channels, GitHub orgs, academy, and grants.",
-  },
-  {
-    href: "/about/",
-    label: "About",
-    description: "What this hub is, and what it is not.",
+    id: "hub",
+    label: "Hub",
+    items: [
+      {
+        href: "/tools/",
+        label: "Tools",
+        description: "Faucets, explorers, senders, starters, and office hours.",
+      },
+      {
+        href: "/community/",
+        label: "Community",
+        description: "Discord channels, GitHub orgs, academy, and grants.",
+      },
+      {
+        href: "/about/",
+        label: "About",
+        description: "What this hub is, and what it is not.",
+      },
+    ],
   },
 ];
+
+export const nav: NavItem[] = navGroups.flatMap((group) => group.items);

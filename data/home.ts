@@ -127,4 +127,52 @@ export const sections = [
     title: "About",
     text: "An independent community resource. Not affiliated with Ripple or the XRPL Foundation.",
   },
+  {
+    index: "09",
+    href: "/nfts/",
+    title: "NFTs",
+    text: "NFTokenMint through burn, brokered sales, transfer fees, and the hex-URI gotcha. Tokens live on NFTokenPage, not their own ledger entry.",
+  },
+  {
+    index: "10",
+    href: "/amm/",
+    title: "AMM",
+    text: "AMMCreate, AMMDeposit, AMMWithdraw, and swaps via Payment or OfferCreate. MPTs still cannot trade in AMM pools.",
+  },
+  {
+    index: "11",
+    href: "/escrow/",
+    title: "Escrow, channels, checks",
+    text: "Time-based and condition-based escrow, payment channel create/fund/claim, and CheckCreate, CheckCash, CheckCancel.",
+  },
+  {
+    index: "12",
+    href: "/accounts/",
+    title: "Multi-sig & accounts",
+    text: "SignerListSet, multi-signed submit, SetRegularKey, and the permanent asfDisableMaster blackhole.",
+  },
+  {
+    index: "13",
+    href: "/mpt/",
+    title: "MPT",
+    text: "MPTokenIssuanceCreate, MPTokenAuthorize, and Payment from the issuer. No MPTokenMint. Not tradable in AMM pools.",
+  },
+  {
+    index: "14",
+    href: "/confidential/",
+    title: "Confidential & batch",
+    text: "Confidential transfers are open for voting and not enabled. fixBatchV1_2 has been enabled since Oct 9, 2026.",
+  },
+  {
+    index: "15",
+    href: "/ledger/",
+    title: "Ledger objects",
+    text: "AccountRoot, RippleState, Offer, AMM, escrow, checks, NFTokenPage, MPT entries, and the network singletons.",
+  },
+  {
+    index: "16",
+    href: "/api/",
+    title: "API methods",
+    text: "Account, ledger, transaction, path, subscription, and server commands, with the common ones marked.",
+  },
 ] as const;
