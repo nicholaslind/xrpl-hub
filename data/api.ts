@@ -148,7 +148,7 @@ export const apiGroups: ApiGroup[] = [
   {
     id: "vault",
     title: "Vault",
-    intro: "The lending protocol that uses vaults is delayed as of Dec 15, 2026. The method exists in the public API list.",
+    intro: "SingleAssetVault and LendingProtocol were supported and not enabled on 2026-12-15. The method exists in the public API list.",
     methods: [
       method("vault-methods", "vault_info", "One vault. The lending amendments are not activated."),
     ],

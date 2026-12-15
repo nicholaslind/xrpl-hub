@@ -5,7 +5,7 @@ import { batchSteps, confidentialStatus, confidentialTransactions, proofLengths 
 
 export const metadata: Metadata = {
   title: "Confidential transfers and batch",
-  description: "Confidential MPT transfers are not enabled. Batch has been enabled since Oct 9, 2026.",
+  description: "ConfidentialTransfer is supported and not enabled. BatchV1_1 is enabled.",
 };
 
 export default function ConfidentialPage() {
@@ -14,7 +14,7 @@ export default function ConfidentialPage() {
       <PageHeader
         eyebrow="Not the same status"
         title="Confidential transfers and batch"
-        lede="Confidential transfers have been open for voting since Aug 6, 2026 and are not enabled on mainnet. Batch is enabled: fixBatchV1_2 went live on Oct 9, 2026."
+        lede="ConfidentialTransfer is supported and not enabled on mainnet. BatchV1_1 is enabled. fixBatchV1_2 was not in the feature list."
       />
 
       <section className="rounded-xl border border-warn/40 bg-warn/5 p-5">

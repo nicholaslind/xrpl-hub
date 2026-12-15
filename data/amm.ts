@@ -12,7 +12,7 @@ const client = new Client("wss://s.altnet.rippletest.net:51233");
 await client.connect();
 const { wallet } = await client.fundWallet();
 
-const tx = {
+const prepared = await client.autofill({
   TransactionType: "AMMCreate",
   Account: wallet.address,
   Amount: xrpToDrops("50"),
@@ -22,11 +22,11 @@ const tx = {
     value: "50",
   },
   TradingFee: 500,
-};
-
-const prepared = await client.autofill(tx);
+});
 const result = await client.submitAndWait(prepared, { wallet, autofill: false });
-console.log(result.result.meta.TransactionResult);
+const meta = result.result.meta;
+if (typeof meta === "string" || meta == null) throw new Error("no metadata");
+console.log(meta.TransactionResult);
 await client.disconnect();
 `,
     python: `from xrpl.clients import JsonRpcClient
@@ -212,21 +212,25 @@ lp = info.result["amm"]["lp_token"]
 
 export const mptRestriction: { summary: string; wrong: Snippet[]; right: Snippet[] } = {
   summary:
-    "As of Dec 15, 2026, MPTs cannot trade in AMM pools. AMMCreate, AMMDeposit, and AMMWithdraw take XRP or trust-line (issued) currencies. An MPT amount uses mpt_issuance_id, which these transactions do not accept. tfMPTCanTrade on an issuance is not an AMM listing. TrustlineConvert, proposed in Oct 2025, has zero implementation, and MPTokensV2 is still in development and not voting on mainnet.",
+    "A feature request on 2026-12-15 reported MPTokensV2 as not supported and not enabled, so MPTs cannot trade in AMM pools. AMMCreate, AMMDeposit, and AMMWithdraw take XRP or trust-line (issued) currencies. An MPT amount uses mpt_issuance_id, which these transactions do not accept. tfMPTCanTrade on an issuance is not an AMM listing. TrustlineConvert, proposed in Oct 2025, has zero implementation.",
   wrong: [
     {
       lang: "javascript",
       label: "xrpl.js",
       code: `// Not an AMM asset. MPTs are not tradable in pools yet.
-Amount2: { mpt_issuance_id: issuanceId, value: "50" },`,
+const pool = {
+  Amount2: { mpt_issuance_id: issuanceId, value: "50" },
+};`,
     },
   ],
   right: [
     {
       lang: "javascript",
       label: "xrpl.js",
-      code: `Amount: xrpToDrops("50"),
-Amount2: { currency: "USD", issuer: issuer.address, value: "50" },`,
+      code: `const pool = {
+  Amount: xrpToDrops("50"),
+  Amount2: { currency: "USD", issuer: issuer.address, value: "50" },
+};`,
     },
     {
       lang: "python",

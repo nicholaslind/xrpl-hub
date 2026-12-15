@@ -15,7 +15,7 @@ export default function SamplesPage() {
       <PageHeader
         eyebrow="Examples"
         title="Code Samples"
-        lede="Official samples live on xrpl.org/resources/code-samples. The embedded flows below are xrpl.js v5.3.0 and xrpl-py v5.2.0, against testnet. MPT trading on the DEX and in AMM pools is not included: MPTokensV2 is not enabled."
+        lede="Official samples live on xrpl.org/resources/code-samples. The embedded flows below are xrpl.js v5.3.0 and xrpl-py v5.2.0, against testnet. MPT trading on the DEX and in AMM pools is not included: MPTokensV2 is not supported and not enabled."
       />
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -40,8 +40,8 @@ export default function SamplesPage() {
       </div>
 
       <p className="mt-6 text-sm text-mist-400">
-        MPT launched in Oct 2025 and still cannot trade in AMM pools. MPTokensV2 is in development and is not voting
-        on mainnet. The issue-token example below is an issued currency on a trust line, which is separate from MPT.
+        MPTokensV1 is enabled. MPTs still cannot trade in AMM pools because MPTokensV2 is not supported and not
+        enabled. The issue-token example below is an issued currency on a trust line, which is separate from MPT.
       </p>
 
       <div className="mt-12 space-y-12">

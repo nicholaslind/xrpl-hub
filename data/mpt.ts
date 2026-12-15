@@ -10,17 +10,19 @@ const client = new Client("wss://s.altnet.rippletest.net:51233");
 await client.connect();
 const { wallet: issuer } = await client.fundWallet();
 
-const tx = {
+const prepared = await client.autofill({
   TransactionType: "MPTokenIssuanceCreate",
   Account: issuer.address,
   Flags: MPTokenIssuanceCreateFlags.tfMPTCanTransfer | MPTokenIssuanceCreateFlags.tfMPTCanTrade,
   MaximumAmount: "1000000",
   AssetScale: 0,
-};
-
-const prepared = await client.autofill(tx);
+});
 const result = await client.submitAndWait(prepared, { wallet: issuer, autofill: false });
-const issuanceId = result.result.meta.mpt_issuance_id;
+const meta = result.result.meta;
+if (typeof meta === "string" || meta == null || !("mpt_issuance_id" in meta) || !meta.mpt_issuance_id) {
+  throw new Error("no issuance id");
+}
+const issuanceId = meta.mpt_issuance_id;
 console.log(issuanceId);
 await client.disconnect();
 `,
@@ -105,7 +107,7 @@ issue = Payment(
     id: "transfer",
     title: "Transfer between holders",
     description:
-      "A later transfer is the same Payment shape, from one holder to another. It requires tfMPTCanTransfer on the issuance. The receiver must also have authorized the issuance. This is still not an AMM trade. As of Dec 15, 2026, MPTs cannot trade in AMM pools. TrustlineConvert was proposed in Oct 2025 and has zero implementation. MPTokensV2 is in development and is not voting on mainnet. The MPT standard itself launched in Oct 2025.",
+      "A later transfer is the same Payment shape, from one holder to another. It requires tfMPTCanTransfer on the issuance. The receiver must also have authorized the issuance. This is still not an AMM trade. A feature request on 2026-12-15 reported MPTokensV1 enabled and MPTokensV2 not supported and not enabled, so MPTs cannot trade in AMM pools. TrustlineConvert was proposed in Oct 2025 and has zero implementation.",
     javascript: `const tx = {
   TransactionType: "Payment",
   Account: holder.address,
@@ -132,7 +134,7 @@ export const mptNotLive = [
   {
     name: "AMM trading",
     status: "Not available",
-    detail: "The MPT standard launched in Oct 2025. MPTs still cannot trade in AMM pools. Use a trust-line currency for AMMCreate.",
+    detail: "MPTokensV1 is enabled. MPTs still cannot trade in AMM pools. Use a trust-line currency for AMMCreate.",
   },
   {
     name: "TrustlineConvert",
@@ -141,7 +143,7 @@ export const mptNotLive = [
   },
   {
     name: "MPTokensV2",
-    status: "In development",
-    detail: "Not voting on mainnet. Do not build against an activation date.",
+    status: "Not supported",
+    detail: "The feature response on 2026-12-15 reported MPTokensV2 as not supported and not enabled. Do not build against an activation date.",
   },
 ];

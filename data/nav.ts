@@ -94,7 +94,7 @@ export const navGroups: NavGroup[] = [
       {
         href: "/confidential/",
         label: "Confidential & batch",
-        description: "Confidential transfers are not live. Batch has been enabled since Oct 9, 2026.",
+        description: "ConfidentialTransfer is not enabled. BatchV1_1 is enabled.",
       },
       {
         href: "/hooks/",
