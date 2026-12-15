@@ -13,7 +13,7 @@ export const toolGroups: { title: string; items: Tool[] }[] = [
         name: "Testnet and Devnet faucets",
         href: "https://xrpl.org/resources/dev-tools/xrp-faucets",
         detail:
-          "Official faucet page. Testnet is the mainnet-like network. Devnet previews upcoming amendments. The old host faucet.altnet.rippletest.net returns 404.",
+          "Official faucet page for Testnet and Devnet. Testnet is the mainnet-like network. Devnet previews upcoming amendments.",
         meta: "Testnet and Devnet",
       },
     ],

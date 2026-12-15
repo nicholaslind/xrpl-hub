@@ -15,7 +15,7 @@ export default function DidPage() {
       <PageHeader
         eyebrow="Enabled on mainnet"
         title="DID"
-        lede="DIDSet creates or updates the DID ledger entry on your account. DIDDelete removes it. The DID and fixEmptyDID amendments are enabled. Samples use the testnet faucet anyway."
+        lede="DIDSet creates or updates the DID ledger entry on your account. DIDDelete removes it. The DID and fixEmptyDID amendments are enabled. Samples fund wallets with fundWallet and generate_faucet_wallet."
       />
       <FlowList steps={didSteps} />
       <section className="mt-12 rounded-xl border border-white/10 bg-ink-900/50 p-5">

@@ -46,6 +46,7 @@ export const heroSnippet = `import { Client } from "xrpl";
 const client = new Client("wss://s.altnet.rippletest.net:51233");
 await client.connect();
 
+// Browser faucet: https://xrpl.org/resources/dev-tools/xrp-faucets
 const { wallet } = await client.fundWallet();
 console.log(wallet.address);`;
 
@@ -58,7 +59,7 @@ export const officialResources = [
   {
     href: "https://xrpl.org/develop",
     label: "Developer portal",
-    detail: "Testnet faucet, known amendments, integration points, funding and grants, XRPL blog.",
+    detail: "Known amendments, integration points, funding and grants, XRPL blog. Faucets: https://xrpl.org/resources/dev-tools/xrp-faucets.",
   },
   {
     href: "https://xrpl.org/resources",
@@ -83,7 +84,7 @@ export const sections = [
     index: "01",
     href: "/quick-start/",
     title: "Quick Start",
-    text: "The 10-minute path: install the SDK, fund a wallet from the testnet faucet, send a first payment in JavaScript and Python.",
+    text: "The 10-minute path: install the SDK, fund a wallet with fundWallet or generate_faucet_wallet, send a first payment in JavaScript and Python.",
   },
   {
     index: "02",
@@ -113,7 +114,7 @@ export const sections = [
     index: "06",
     href: "/tools/",
     title: "Tools",
-    text: "Testnet faucet, browser sandbox, transaction sender, WebSocket explorer, livenet explorer, create-xrp, office hours.",
+    text: "Official faucet page, browser sandbox, transaction sender, WebSocket explorer, livenet explorer, create-xrp, office hours.",
   },
   {
     index: "07",

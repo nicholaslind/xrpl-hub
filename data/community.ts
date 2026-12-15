@@ -38,6 +38,6 @@ export const learning = [
   {
     name: "Funding and grants",
     href: "https://xrpl.org/develop",
-    detail: "Funding and grants are listed on the developer portal, with the testnet faucet, known amendments, integration points, and the XRPL blog.",
+    detail: "Funding and grants are listed on the developer portal, with known amendments, integration points, and the XRPL blog. Testnet and Devnet faucets: https://xrpl.org/resources/dev-tools/xrp-faucets.",
   },
 ];
