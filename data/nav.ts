@@ -91,6 +91,11 @@ export const navGroups: NavGroup[] = [
         label: "Delegate",
         description: "DelegateSet and a delegated Payment. PermissionDelegationV1_1 is enabled.",
       },
+      {
+        href: "/sponsorship/",
+        label: "Sponsorship",
+        description: "Sponsor amendment is not enabled. No transaction to submit.",
+      },
     ],
   },
   {

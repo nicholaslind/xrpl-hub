@@ -199,4 +199,10 @@ export const sections = [
     title: "Delegate",
     text: "DelegateSet grants Payment permission. The delegate signs with Account set to the granting account.",
   },
+  {
+    index: "21",
+    href: "/sponsorship/",
+    title: "Sponsorship",
+    text: "The Sponsor amendment is not enabled. The page describes SponsorshipSet and does not include a transaction to submit.",
+  },
 ] as const;
