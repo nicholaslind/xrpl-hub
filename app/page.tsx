@@ -5,7 +5,7 @@ import { amendmentTeaser, heroSnippet, officialResources, paths, sections } from
 export default function HomePage() {
   return (
     <div>
-      <p className="mb-10 text-center font-mono text-xs text-mist-500 sm:mb-14">
+      <p className="-mt-5 mb-5 text-center font-mono text-xs text-mist-500 sm:-mt-7 sm:mb-7">
         Donation — <span className="text-mist-300">rJMxqGCr7JapJDA7T9BvpHK61wcX2BA7S3</span>
       </p>
       <section className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
