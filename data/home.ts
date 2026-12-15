@@ -127,4 +127,10 @@ export const sections = [
     title: "About",
     text: "An independent community resource. Not affiliated with Ripple or the XRPL Foundation.",
   },
+  {
+    index: "09",
+    href: "/nfts/",
+    title: "NFTs",
+    text: "NFTokenMint through burn, brokered sales, transfer fees, and the hex-URI gotcha. Tokens live on NFTokenPage, not their own ledger entry.",
+  },
 ] as const;
