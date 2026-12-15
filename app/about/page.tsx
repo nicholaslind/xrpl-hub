@@ -7,8 +7,8 @@ import { nav } from "@/data/nav";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "xrpl-hub is an independent community resource, not affiliated with Ripple or the XRPL Foundation.",
-};
+  description: "xrpldev is an independent community resource, not affiliated with Ripple or the XRPL Foundation.",
+}
 
 export default function AboutPage() {
   return (
