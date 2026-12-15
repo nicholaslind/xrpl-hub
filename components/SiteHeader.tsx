@@ -79,7 +79,7 @@ export function SiteHeader() {
       <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-ink-950/85 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-5">
           <Link href="/" className="shrink-0 font-mono text-sm tracking-tight text-mist-50" onClick={closeAll}>
-            xrpl-hub
+            xrpldev
           </Link>
           <nav className="ml-auto hidden items-center gap-1 lg:flex" aria-label="Primary">
             {navGroups.map((group) => {
