@@ -61,6 +61,11 @@ export const navGroups: NavGroup[] = [
         label: "Accounts",
         description: "Signer lists, multi-signing, regular keys, and AccountSet.",
       },
+      {
+        href: "/mpt/",
+        label: "MPT",
+        description: "Issuance, authorize, and Payment. There is no MPTokenMint.",
+      },
     ],
   },
   {

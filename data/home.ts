@@ -151,4 +151,10 @@ export const sections = [
     title: "Multi-sig & accounts",
     text: "SignerListSet, multi-signed submit, SetRegularKey, and the permanent asfDisableMaster blackhole.",
   },
+  {
+    index: "13",
+    href: "/mpt/",
+    title: "MPT",
+    text: "MPTokenIssuanceCreate, MPTokenAuthorize, and Payment from the issuer. No MPTokenMint. Not tradable in AMM pools.",
+  },
 ] as const;
