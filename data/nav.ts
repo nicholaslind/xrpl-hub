@@ -47,6 +47,11 @@ export const navGroups: NavGroup[] = [
         description: "Mint, offer, accept, broker, burn, and the URI and flag gotchas.",
       },
       {
+        href: "/offers/",
+        label: "Offers & DEX",
+        description: "OfferCreate and OfferCancel. Partial fills, IOC, FOK, tecKILLED.",
+      },
+      {
         href: "/amm/",
         label: "AMM",
         description: "Create a pool, deposit, withdraw, and swap without an AMMSwap transaction.",

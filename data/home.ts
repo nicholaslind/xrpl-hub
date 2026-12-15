@@ -134,6 +134,12 @@ export const sections = [
     text: "NFTokenMint through burn, brokered sales, transfer fees, and the hex-URI gotcha. Tokens live on NFTokenPage, not their own ledger entry.",
   },
   {
+    index: "22",
+    href: "/offers/",
+    title: "Offers & DEX",
+    text: "OfferCreate and OfferCancel. Limit orders, partial fills, IOC and FOK, tecKILLED and tecUNFUNDED_OFFER.",
+  },
+  {
     index: "10",
     href: "/amm/",
     title: "AMM",
