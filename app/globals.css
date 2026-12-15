@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: #07080b;
+  color: #e7ebf0;
+}
+
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% -10%, rgba(141, 255, 193, 0.09), transparent 55%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: auto, 80px 80px, 80px 80px;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+  z-index: -1;
+}
+
+::selection {
+  background: #1d4d38;
+  color: #f5f7fa;
+}
+
+:focus-visible {
+  outline: 2px solid #8dffc1;
+  outline-offset: 2px;
+}
+
+.code-frame {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: #0c0e13;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+.code-frame figcaption,
+.code-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  padding: 0 10px 0 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: #10131a;
+  color: #9aa3b2;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.code-scroll {
+  overflow-x: auto;
+}
+
+.code-scroll .shiki {
+  margin: 0;
+  padding: 14px 16px 16px;
+  background: transparent !important;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.code-scroll .shiki code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+.copy-btn {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  background: transparent;
+  color: #c5cad3;
+  padding: 3px 8px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.copy-btn:hover {
+  border-color: rgba(141, 255, 193, 0.45);
+  color: #f5f7fa;
+}
+
+.tone-wrong {
+  box-shadow: inset 3px 0 0 #ff8d7e;
+}
+
+.tone-right {
+  box-shadow: inset 3px 0 0 #8dffc1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

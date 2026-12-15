@@ -1,0 +1,130 @@
+import { snapshot } from "./snapshot";
+
+export const pitch = "everything a builder needs to ship on XRPL, in one place";
+
+export const paths = [
+  {
+    id: "javascript",
+    href: "/quick-start/#javascript",
+    language: "JavaScript",
+    library: "xrpl.js",
+    version: "v5.3.0",
+    command: "npm install xrpl",
+    note: "10-minute path, side by side with Python.",
+  },
+  {
+    id: "python",
+    href: "/quick-start/#python",
+    language: "Python",
+    library: "xrpl-py",
+    version: "v5.2.0",
+    command: "pip install xrpl-py",
+    note: "10-minute path, side by side with JavaScript.",
+  },
+  {
+    id: "java",
+    href: "/sdks/#java",
+    language: "Java",
+    library: "xrpl4j",
+    version: "v3.3.0",
+    command: "see repo",
+    note: "Install and repo are on the SDK table.",
+  },
+  {
+    id: "other",
+    href: "/sdks/#other",
+    language: "Other",
+    library: "Go, PHP, Ruby, Rust, C++, Dart",
+    version: "see repo",
+    command: "see the SDK table",
+    note: "Plus lighter JS libraries xrpl-client and xrpl-accountlib.",
+  },
+] as const;
+
+export const heroSnippet = `import { Client } from "xrpl";
+
+const client = new Client("wss://s.altnet.rippletest.net:51233");
+await client.connect();
+
+const { wallet } = await client.fundWallet();
+console.log(wallet.address);`;
+
+export const officialResources = [
+  {
+    href: "https://xrpl.org/docs",
+    label: "Docs",
+    detail: "Fundamentals, transaction types, ledger entries, public API methods, result codes, metadata.",
+  },
+  {
+    href: "https://xrpl.org/develop",
+    label: "Developer portal",
+    detail: "Testnet faucet, known amendments, integration points, funding and grants, XRPL blog.",
+  },
+  {
+    href: "https://xrpl.org/resources",
+    label: "Resources",
+    detail: "Guided tutorials, client libraries, learning portal links.",
+  },
+  {
+    href: "https://learn.xrpl.org",
+    label: "Learning portal",
+    detail: "https://learn.xrpl.org",
+  },
+] as const;
+
+export const amendmentTeaser = {
+  asOf: snapshot.asOf,
+  summary:
+    "Lending protocol is delayed. SingleAssetVault 10/35, LendingProtocol 9/35. Needs 80% for two consecutive weeks. No new activation date.",
+};
+
+export const sections = [
+  {
+    index: "01",
+    href: "/quick-start/",
+    title: "Quick Start",
+    text: "The 10-minute path: install the SDK, fund a wallet from the testnet faucet, send a first payment in JavaScript and Python.",
+  },
+  {
+    index: "02",
+    href: "/sdks/",
+    title: "SDKs & Libraries",
+    text: "xrpl.js, xrpl-py, xrpl4j, xrpl-go, XRPL_PHP, XRPB, xrpl-rust, libxrpl, Flutter, and the lighter JS libraries.",
+  },
+  {
+    index: "03",
+    href: "/samples/",
+    title: "Code Samples",
+    text: "Official samples, plus embedded examples: connect and query, payment, trustline, issue a token, mint an NFT.",
+  },
+  {
+    index: "04",
+    href: "/gotchas/",
+    title: "Gotchas & FAQ",
+    text: "Fifteen traps. Partial payments, drops math, reserves, result-code families, and the master-key blackhole.",
+  },
+  {
+    index: "05",
+    href: "/amendments/",
+    title: "Amendment board",
+    text: `Live-style status as of ${snapshot.asOf}: lending, fixCleanup3_5_0, fixBatchV1_2, confidential transfers, MPTs.`,
+  },
+  {
+    index: "06",
+    href: "/tools/",
+    title: "Tools",
+    text: "Testnet faucet, browser sandbox, transaction sender, WebSocket explorer, livenet explorer, create-xrp, office hours.",
+  },
+  {
+    index: "07",
+    href: "/community/",
+    title: "Community",
+    text: "Which Discord channel to use, XRPLF and ripple GitHub orgs, XRPL Commons, XRPL Academy, grants.",
+  },
+  {
+    index: "08",
+    href: "/about/",
+    title: "About",
+    text: "An independent community resource. Not affiliated with Ripple or the XRPL Foundation.",
+  },
+] as const;
