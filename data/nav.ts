@@ -47,6 +47,31 @@ export const navGroups: NavGroup[] = [
         description: "Mint, offer, accept, broker, burn, and the URI and flag gotchas.",
       },
       {
+        href: "/offers/",
+        label: "Offers & DEX",
+        description: "OfferCreate and OfferCancel. Partial fills, IOC, FOK, tecKILLED.",
+      },
+      {
+        href: "/tickets/",
+        label: "Tickets",
+        description: "TicketCreate and TicketSequence with Sequence 0.",
+      },
+      {
+        href: "/deposit-preauth/",
+        label: "Deposit auth",
+        description: "asfDepositAuth and DepositPreauth, including credentials.",
+      },
+      {
+        href: "/oracle/",
+        label: "Oracle",
+        description: "OracleSet, OracleDelete, and get_aggregate_price. PriceOracle is enabled.",
+      },
+      {
+        href: "/xchain/",
+        label: "XChain",
+        description: "Bridge, commit, attest, and claim. The amendment is not enabled.",
+      },
+      {
         href: "/amm/",
         label: "AMM",
         description: "Create a pool, deposit, withdraw, and swap without an AMMSwap transaction.",

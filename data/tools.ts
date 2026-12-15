@@ -10,10 +10,11 @@ export const toolGroups: { title: string; items: Tool[] }[] = [
     title: "Faucets and networks",
     items: [
       {
-        name: "Testnet faucet",
-        href: "https://faucet.altnet.rippletest.net/",
-        detail: "Fund a testnet address in the browser. xrpl.js fundWallet and xrpl-py generate_faucet_wallet call the same faucet.",
-        meta: "Devnet is also available",
+        name: "Testnet and Devnet faucets",
+        href: "https://xrpl.org/resources/dev-tools/xrp-faucets",
+        detail:
+          "Official faucet page. Testnet is the mainnet-like network. Devnet previews upcoming amendments. The old host faucet.altnet.rippletest.net returns 404.",
+        meta: "Testnet and Devnet",
       },
     ],
   },

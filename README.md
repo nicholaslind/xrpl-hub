@@ -107,3 +107,8 @@ After editing, run `npm run build` and check the page that reads that file.
 20. `/credentials/` Credentials
 21. `/delegate/` Delegate
 22. `/sponsorship/` Sponsorship
+23. `/offers/` Offers and the DEX
+24. `/tickets/` Tickets
+25. `/deposit-preauth/` Deposit preauthorization
+26. `/oracle/` Price oracle
+27. `/xchain/` XChain bridge

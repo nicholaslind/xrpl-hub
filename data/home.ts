@@ -134,6 +134,36 @@ export const sections = [
     text: "NFTokenMint through burn, brokered sales, transfer fees, and the hex-URI gotcha. Tokens live on NFTokenPage, not their own ledger entry.",
   },
   {
+    index: "22",
+    href: "/offers/",
+    title: "Offers & DEX",
+    text: "OfferCreate and OfferCancel. Limit orders, partial fills, IOC and FOK, tecKILLED and tecUNFUNDED_OFFER.",
+  },
+  {
+    index: "23",
+    href: "/tickets/",
+    title: "Tickets",
+    text: "TicketCreate reserves sequence numbers. Later transactions set TicketSequence and Sequence 0 so they can land out of order.",
+  },
+  {
+    index: "24",
+    href: "/deposit-preauth/",
+    title: "Deposit preauth",
+    text: "asfDepositAuth plus DepositPreauth for one address or for a credential. Both amendments are enabled.",
+  },
+  {
+    index: "25",
+    href: "/oracle/",
+    title: "Oracle",
+    text: "The owner writes OracleSet and OracleDelete. Anyone reads get_aggregate_price. PriceOracle is enabled.",
+  },
+  {
+    index: "26",
+    href: "/xchain/",
+    title: "XChain",
+    text: "Create a bridge, claim id, commit, attest, and claim. XChainBridge is not enabled on mainnet.",
+  },
+  {
     index: "10",
     href: "/amm/",
     title: "AMM",
