@@ -1,8 +1,10 @@
-# xrpl-hub
+# xrpldev
 
 XRPL Developer Hub: everything a builder needs to ship on the XRP Ledger, in one place.
 
 Independent community resource. Not affiliated with Ripple or the XRPL Foundation.
+
+Live at https://xrpldev.app
 
 Static site (Next.js App Router, `output: 'export'`, Tailwind CSS, TypeScript). No server. Content lives in `data/` so the amendment board and SDK versions can change without touching layout.
 

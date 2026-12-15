@@ -8,8 +8,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "xrpl-hub",
-    template: "%s · xrpl-hub",
+    default: "xrpldev",
+    template: "%s · xrpldev",
   },
   description: `Everything a builder needs to ship on XRPL, in one place. ${pitch}`,
 };
