@@ -157,4 +157,10 @@ export const sections = [
     title: "MPT",
     text: "MPTokenIssuanceCreate, MPTokenAuthorize, and Payment from the issuer. No MPTokenMint. Not tradable in AMM pools.",
   },
+  {
+    index: "14",
+    href: "/confidential/",
+    title: "Confidential & batch",
+    text: "Confidential transfers are open for voting and not enabled. fixBatchV1_2 has been enabled since Oct 9, 2026.",
+  },
 ] as const;

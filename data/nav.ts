@@ -66,6 +66,11 @@ export const navGroups: NavGroup[] = [
         label: "MPT",
         description: "Issuance, authorize, and Payment. There is no MPTokenMint.",
       },
+      {
+        href: "/confidential/",
+        label: "Confidential & batch",
+        description: "Confidential transfers are not live. Batch has been enabled since Oct 9, 2026.",
+      },
     ],
   },
   {
