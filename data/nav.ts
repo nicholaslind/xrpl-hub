@@ -81,6 +81,11 @@ export const navGroups: NavGroup[] = [
         label: "DID",
         description: "DIDSet and DIDDelete. The DID amendment is enabled.",
       },
+      {
+        href: "/credentials/",
+        label: "Credentials",
+        description: "Create, accept, and delete a credential. The amendment is enabled.",
+      },
     ],
   },
   {

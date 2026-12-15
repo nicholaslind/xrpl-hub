@@ -187,4 +187,10 @@ export const sections = [
     title: "DID",
     text: "DIDSet and DIDDelete. Enabled on mainnet. Document, data, and URI are hex.",
   },
+  {
+    index: "19",
+    href: "/credentials/",
+    title: "Credentials",
+    text: "CredentialCreate, CredentialAccept, and CredentialDelete. Enabled on mainnet. Not valid until the subject accepts.",
+  },
 ] as const;
