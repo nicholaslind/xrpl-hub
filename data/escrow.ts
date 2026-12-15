@@ -13,18 +13,18 @@ const { wallet } = await client.fundWallet();
 const finishAfter = isoTimeToRippleTime(new Date(Date.now() + 60_000).toISOString());
 const cancelAfter = isoTimeToRippleTime(new Date(Date.now() + 3600_000).toISOString());
 
-const tx = {
+const prepared = await client.autofill({
   TransactionType: "EscrowCreate",
   Account: wallet.address,
   Destination: destination,
   Amount: xrpToDrops("10"),
   FinishAfter: finishAfter,
   CancelAfter: cancelAfter,
-};
-
-const prepared = await client.autofill(tx);
+});
 const result = await client.submitAndWait(prepared, { wallet, autofill: false });
-console.log(result.result.meta.TransactionResult);
+const meta = result.result.meta;
+if (typeof meta === "string" || meta == null) throw new Error("no metadata");
+console.log(meta.TransactionResult);
 await client.disconnect();
 `,
     python: `from datetime import datetime, timedelta, timezone

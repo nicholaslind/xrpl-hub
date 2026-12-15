@@ -76,7 +76,7 @@ export const officialResources = [
 export const amendmentTeaser = {
   asOf: snapshot.asOf,
   summary:
-    "Lending protocol is delayed. SingleAssetVault 10/35, LendingProtocol 9/35. Needs 80% for two consecutive weeks. No new activation date.",
+    "SingleAssetVault and LendingProtocol are supported and not enabled. BatchV1_1 is enabled. ConfidentialTransfer is supported and not enabled. MPTokensV1 is enabled.",
 };
 
 export const sections = [
@@ -108,7 +108,7 @@ export const sections = [
     index: "05",
     href: "/amendments/",
     title: "Amendment board",
-    text: `Live-style status as of ${snapshot.asOf}: lending, fixCleanup3_5_0, fixBatchV1_2, confidential transfers, MPTs.`,
+    text: `Feature status as of ${snapshot.asOf}: lending supported but not enabled, BatchV1_1 enabled, ConfidentialTransfer not enabled, MPTokensV1 enabled.`,
   },
   {
     index: "06",
@@ -192,7 +192,7 @@ export const sections = [
     index: "14",
     href: "/confidential/",
     title: "Confidential & batch",
-    text: "Confidential transfers are open for voting and not enabled. fixBatchV1_2 has been enabled since Oct 9, 2026.",
+    text: "ConfidentialTransfer is supported and not enabled. BatchV1_1 is enabled. fixBatchV1_2 was not in the feature list.",
   },
   {
     index: "15",

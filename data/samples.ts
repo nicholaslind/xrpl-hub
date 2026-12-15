@@ -54,7 +54,7 @@ export const sampleCategories: SampleCategory[] = [
       },
       {
         name: "Batch transactions",
-        description: "Official batch-transaction sample. fixBatchV1_2 has been enabled since Oct 9, 2026.",
+        description: "Official batch-transaction sample. BatchV1_1 is enabled. fixBatchV1_2 was not in the feature list.",
         href: codeSamples,
       },
     ],
@@ -65,7 +65,7 @@ export const sampleCategories: SampleCategory[] = [
       {
         name: "Confidential transfers",
         description:
-          "Official confidential-transfer sample. The amendment has been open for voting since Aug 6, 2026 and keeps MPT balances private.",
+          "Official confidential-transfer sample. ConfidentialTransfer is supported and not enabled. It keeps MPT balances private.",
         href: codeSamples,
       },
     ],
@@ -137,7 +137,9 @@ const result = await client.submitAndWait(prepared, {
   autofill: false,
 });
 
-console.log(result.result.meta.TransactionResult);
+const meta = result.result.meta;
+if (typeof meta === "string" || meta == null) throw new Error("no metadata");
+console.log(meta.TransactionResult);
 await client.disconnect();
 `,
     python: `from xrpl.clients import JsonRpcClient
@@ -188,7 +190,9 @@ const result = await client.submitAndWait(prepared, {
   autofill: false,
 });
 
-console.log(result.result.meta.TransactionResult);
+const meta = result.result.meta;
+if (typeof meta === "string" || meta == null) throw new Error("no metadata");
+console.log(meta.TransactionResult);
 await client.disconnect();
 `,
     python: `from xrpl.clients import JsonRpcClient
@@ -255,7 +259,9 @@ const result = await client.submitAndWait(issue, {
   autofill: false,
 });
 
-console.log(result.result.meta.TransactionResult);
+const meta = result.result.meta;
+if (typeof meta === "string" || meta == null) throw new Error("no metadata");
+console.log(meta.TransactionResult);
 await client.disconnect();
 `,
     python: `from xrpl.clients import JsonRpcClient
@@ -316,7 +322,9 @@ const result = await client.submitAndWait(prepared, {
   autofill: false,
 });
 
-console.log(result.result.meta.TransactionResult);
+const meta = result.result.meta;
+if (typeof meta === "string" || meta == null) throw new Error("no metadata");
+console.log(meta.TransactionResult);
 await client.disconnect();
 `,
     python: `from xrpl.clients import JsonRpcClient
@@ -359,7 +367,9 @@ const prepared = await client.autofill({
   TradingFee: 500,
 });
 const result = await client.submitAndWait(prepared, { wallet, autofill: false });
-console.log(result.result.meta.TransactionResult);
+const meta = result.result.meta;
+if (typeof meta === "string" || meta == null) throw new Error("no metadata");
+console.log(meta.TransactionResult);
 await client.disconnect();
 `,
     python: `from xrpl.clients import JsonRpcClient
@@ -547,7 +557,7 @@ cancel = EscrowCancel(
       "Installs a list that needs weight 2, then two signers each sign the same Payment. The account itself is not a signer. autofill is given the signer count so the fee covers both signatures. The combined blob is what gets submitted.",
     javascript: `import { multisign, xrpToDrops } from "xrpl";
 
-const list = {
+await client.submitAndWait(await client.autofill({
   TransactionType: "SignerListSet",
   Account: wallet.address,
   SignerQuorum: 2,
@@ -555,8 +565,7 @@ const list = {
     { SignerEntry: { Account: signerA.address, SignerWeight: 1 } },
     { SignerEntry: { Account: signerB.address, SignerWeight: 1 } },
   ],
-};
-await client.submitAndWait(await client.autofill(list), { wallet, autofill: false });
+}), { wallet, autofill: false });
 
 const payment = await client.autofill(
   {
@@ -626,7 +635,11 @@ const created = await client.submitAndWait(
   }),
   { wallet: issuer, autofill: false },
 );
-const issuanceId = created.result.meta.mpt_issuance_id;
+const meta = created.result.meta;
+if (typeof meta === "string" || meta == null || !("mpt_issuance_id" in meta) || !meta.mpt_issuance_id) {
+  throw new Error("no issuance id");
+}
+const issuanceId = meta.mpt_issuance_id;
 
 await client.submitAndWait(
   await client.autofill({

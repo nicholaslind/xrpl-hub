@@ -19,16 +19,16 @@ export const gotchas: Gotcha[] = [
     summary:
       'A seed starting with "sEd" is ed25519. Any other "s…" seed is secp256k1. Mixing them up causes signature failures.',
     body: [
-      "xrpl.js Wallet.fromSeed and xrpl-py Wallet.from_seed both take an explicit algorithm. Pass the one the seed prefix actually is. Forcing secp256k1 onto an sEd seed, or ed25519 onto any other family seed, produces a key that does not sign for that account.",
+      "xrpl.js Wallet.fromSeed takes ECDSA.ed25519 or ECDSA.secp256k1. The secp256k1 enum value is the string \"ecdsa-secp256k1\", not \"secp256k1\". xrpl-py Wallet.from_seed takes CryptoAlgorithm.ED25519 or CryptoAlgorithm.SECP256K1. Pass the one the seed prefix actually is. Forcing secp256k1 onto an sEd seed, or ed25519 onto any other family seed, produces a key that does not sign for that account.",
     ],
     wrong: [
       {
         lang: "javascript",
         label: "xrpl.js",
-        code: `import { Wallet } from "xrpl";
+        code: `import { ECDSA, Wallet } from "xrpl";
 
-// sEd… is ed25519. Forcing secp256k1 fails the signature.
-const wallet = Wallet.fromSeed(seed, { algorithm: "secp256k1" });`,
+// sEd… is ed25519. Forcing ECDSA.secp256k1 fails the signature.
+const wallet = Wallet.fromSeed(seed, { algorithm: ECDSA.secp256k1 });`,
       },
       {
         lang: "python",
@@ -44,9 +44,9 @@ wallet = Wallet.from_seed(seed, algorithm=CryptoAlgorithm.SECP256K1)`,
       {
         lang: "javascript",
         label: "xrpl.js",
-        code: `import { Wallet } from "xrpl";
+        code: `import { ECDSA, Wallet } from "xrpl";
 
-const algorithm = seed.startsWith("sEd") ? "ed25519" : "secp256k1";
+const algorithm = seed.startsWith("sEd") ? ECDSA.ed25519 : ECDSA.secp256k1;
 const wallet = Wallet.fromSeed(seed, { algorithm });`,
       },
       {
@@ -253,15 +253,14 @@ await client.connect();`,
         label: "xrpl.js",
         code: `import { Client } from "xrpl";
 
-const endpoints = [process.env.XRPL_WSS_PRIMARY, process.env.XRPL_WSS_FALLBACK]
-  .filter((url): url is string => Boolean(url));
+const endpoints = [process.env.XRPL_WSS_PRIMARY, process.env.XRPL_WSS_FALLBACK].filter((url) => Boolean(url));
 
-export async function connectWithFallback() {
+async function connectWithFallback() {
   if (endpoints.length === 0) {
     throw new Error("Set XRPL_WSS_PRIMARY");
   }
 
-  let lastError: unknown;
+  let lastError;
   for (const url of endpoints) {
     const client = new Client(url);
     try {
@@ -595,7 +594,9 @@ if line is None or line["balance"] == "0" or line.get("freeze") or line.get("fre
       {
         lang: "javascript",
         label: "xrpl.js",
-        code: `const code = result.result.meta.TransactionResult ?? "";
+        code: `const meta = result.result.meta;
+if (typeof meta === "string" || meta == null) throw new Error("no metadata");
+const code = meta.TransactionResult ?? "";
 const family = code.slice(0, 3);
 
 if (code === "tesSUCCESS") {
@@ -835,12 +836,12 @@ print(wallet.address)
       {
         lang: "javascript",
         label: "xrpl.js",
-        code: `Amount: {
+        code: `const amount = {
   currency: "USD",
   issuer: issuer.address,
   value: (0.1 + 0.2).toString(),
   // "0.30000000000000004" — encode throws before submit
-}`,
+};`,
       },
       {
         lang: "python",
@@ -857,11 +858,11 @@ print(wallet.address)
       {
         lang: "javascript",
         label: "xrpl.js",
-        code: `Amount: {
+        code: `const amount = {
   currency: "USD",
   issuer: issuer.address,
   value: "0.3",
-}`,
+};`,
       },
       {
         lang: "python",

@@ -16,7 +16,9 @@ const prepared = await client.autofill({
   TicketCount: 2,
 });
 const created = await client.submitAndWait(prepared, { wallet, autofill: false });
-console.log(created.result.meta.TransactionResult);
+const meta = created.result.meta;
+if (typeof meta === "string" || meta == null) throw new Error("no metadata");
+console.log(meta.TransactionResult);
 await client.disconnect();
 `,
     python: `from xrpl.clients import JsonRpcClient

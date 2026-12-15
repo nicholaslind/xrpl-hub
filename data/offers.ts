@@ -25,7 +25,9 @@ const prepared = await client.autofill({
   TakerPays: { currency: "USD", issuer: usdIssuer, value: "5" },
 });
 const placed = await client.submitAndWait(prepared, { wallet, autofill: false });
-console.log(placed.result.meta.TransactionResult);
+const meta = placed.result.meta;
+if (typeof meta === "string" || meta == null) throw new Error("no metadata");
+console.log(meta.TransactionResult);
 await client.disconnect();
 `,
     python: `from xrpl.clients import JsonRpcClient
@@ -129,11 +131,15 @@ cancel = OfferCancel(account=wallet.address, offer_sequence=offer_seq)
 export const killed = {
   summary:
     "tfImmediateOrCancel never leaves an Offer in the ledger. tfFillOrKill does nothing unless the whole TakerPays amount is available. ImmediateOfferKilled is enabled, so either flag failing to trade returns tecKILLED. Do not treat that as tesSUCCESS.",
-  wrong: `const code = result.result.meta.TransactionResult;
+  wrong: `const meta = result.result.meta;
+if (typeof meta === "string" || meta == null) throw new Error("no metadata");
+const code = meta.TransactionResult;
 if (code === "tesSUCCESS") {
   // An IOC or FOK that trades nothing is tecKILLED, not this.
 }`,
-  right: `const code = result.result.meta.TransactionResult;
+  right: `const meta = result.result.meta;
+if (typeof meta === "string" || meta == null) throw new Error("no metadata");
+const code = meta.TransactionResult;
 if (code === "tecKILLED") {
   // In the ledger, fee charged, no offer left behind.
 }`,

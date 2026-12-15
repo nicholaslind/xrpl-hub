@@ -9,11 +9,11 @@ export const metadata: Metadata = {
 };
 
 const statusClass: Record<AmendmentStatus, string> = {
-  Delayed: "border-warn/50 text-warn",
-  Voting: "border-info/50 text-info",
   Enabled: "border-signal/50 text-signal",
-  "In development": "border-white/20 text-mist-300",
   Launched: "border-signal/50 text-signal",
+  "Supported, not enabled": "border-warn/50 text-warn",
+  "Not supported": "border-white/20 text-mist-300",
+  "Not reported": "border-white/20 text-mist-300",
 };
 
 function Status({ status }: { status: AmendmentStatus }) {
@@ -30,7 +30,7 @@ export default function AmendmentsPage() {
       <PageHeader
         eyebrow="Network"
         title="Amendment Status Board"
-        lede="What is enabled, what is still voting, and what that means if you are building against it. Figures below are a snapshot, not a live feed."
+        lede={`Enabled, supported, and vetoed flags from a feature request to ${board.server} at ${board.asOfISO}, validated ledger ${board.ledgerIndex}. Figures below are that response, not a live feed.`}
       />
 
       <div className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-signal/30 bg-signal-dim px-4 py-3">
@@ -89,9 +89,9 @@ export default function AmendmentsPage() {
       <section className="mt-8 rounded-xl border border-white/10 p-5">
         <h2 className="text-base font-medium text-mist-50">How to read a vote</h2>
         <ul className="mt-3 space-y-2 text-sm leading-relaxed text-mist-300">
-          <li>Lending protocol needs 80% for two consecutive weeks. SingleAssetVault is 10/35. LendingProtocol is 9/35.</li>
-          <li>fixCleanup3_5_0 needs 28 votes. It had 8/35 as of Dec 12.</li>
-          <li>Where this snapshot has no fraction, the votes column says so instead of inventing one.</li>
+          <li>The feature method returns enabled, supported, and vetoed. It does not return a vote fraction, so this snapshot does not show one.</li>
+          <li>An amendment becomes enabled only after it has majority support for two consecutive weeks. This page does not invent the current tally.</li>
+          <li>A name that was absent from the response is marked not reported.</li>
         </ul>
         <p className="mt-4 text-sm text-mist-400">
           Known amendments are also listed on the{" "}
