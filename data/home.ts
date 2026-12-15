@@ -158,6 +158,12 @@ export const sections = [
     text: "The owner writes OracleSet and OracleDelete. Anyone reads get_aggregate_price. PriceOracle is enabled.",
   },
   {
+    index: "26",
+    href: "/xchain/",
+    title: "XChain",
+    text: "Create a bridge, claim id, commit, attest, and claim. XChainBridge is not enabled on mainnet.",
+  },
+  {
     index: "10",
     href: "/amm/",
     title: "AMM",
