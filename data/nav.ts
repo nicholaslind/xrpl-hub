@@ -56,6 +56,11 @@ export const navGroups: NavGroup[] = [
         label: "Escrow & channels",
         description: "Escrow, payment channels, and checks.",
       },
+      {
+        href: "/accounts/",
+        label: "Accounts",
+        description: "Signer lists, multi-signing, regular keys, and AccountSet.",
+      },
     ],
   },
   {

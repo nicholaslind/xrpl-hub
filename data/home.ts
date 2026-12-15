@@ -145,4 +145,10 @@ export const sections = [
     title: "Escrow, channels, checks",
     text: "Time-based and condition-based escrow, payment channel create/fund/claim, and CheckCreate, CheckCash, CheckCancel.",
   },
+  {
+    index: "12",
+    href: "/accounts/",
+    title: "Multi-sig & accounts",
+    text: "SignerListSet, multi-signed submit, SetRegularKey, and the permanent asfDisableMaster blackhole.",
+  },
 ] as const;
