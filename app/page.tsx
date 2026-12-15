@@ -35,13 +35,12 @@ export default function HomePage() {
               Testnet faucet
             </a>
           </div>
+          <p className="mt-6 text-center font-mono text-xs text-mist-500">
+            Donation — <span className="text-mist-300">rJMxqGCr7JapJDA7T9BvpHK61wcX2BA7S3</span>
+          </p>
         </div>
         <CodeBlock code={heroSnippet} lang="javascript" label="testnet · fundWallet" />
       </section>
-
-      <p className="mt-10 text-center font-mono text-xs text-mist-500">
-        Donation — <span className="text-mist-300">rJMxqGCr7JapJDA7T9BvpHK61wcX2BA7S3</span>
-      </p>
 
       <section className="mt-14" aria-labelledby="paths-heading">
         <div className="mb-4 flex items-end justify-between gap-4">
