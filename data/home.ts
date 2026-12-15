@@ -152,6 +152,12 @@ export const sections = [
     text: "asfDepositAuth plus DepositPreauth for one address or for a credential. Both amendments are enabled.",
   },
   {
+    index: "25",
+    href: "/oracle/",
+    title: "Oracle",
+    text: "The owner writes OracleSet and OracleDelete. Anyone reads get_aggregate_price. PriceOracle is enabled.",
+  },
+  {
     index: "10",
     href: "/amm/",
     title: "AMM",

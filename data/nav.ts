@@ -62,6 +62,11 @@ export const navGroups: NavGroup[] = [
         description: "asfDepositAuth and DepositPreauth, including credentials.",
       },
       {
+        href: "/oracle/",
+        label: "Oracle",
+        description: "OracleSet, OracleDelete, and get_aggregate_price. PriceOracle is enabled.",
+      },
+      {
         href: "/amm/",
         label: "AMM",
         description: "Create a pool, deposit, withdraw, and swap without an AMMSwap transaction.",
