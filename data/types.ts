@@ -1,4 +1,4 @@
-export type Lang = "javascript" | "python" | "bash";
+export type Lang = "javascript" | "python" | "bash" | "c";
 
 export type Snippet = {
   lang: Lang;

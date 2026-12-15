@@ -71,6 +71,31 @@ export const navGroups: NavGroup[] = [
         label: "Confidential & batch",
         description: "Confidential transfers are not live. Batch has been enabled since Oct 9, 2026.",
       },
+      {
+        href: "/hooks/",
+        label: "Hooks",
+        description: "Xahau only. C compiled to WebAssembly. Not on XRPL mainnet.",
+      },
+      {
+        href: "/did/",
+        label: "DID",
+        description: "DIDSet and DIDDelete. The DID amendment is enabled.",
+      },
+      {
+        href: "/credentials/",
+        label: "Credentials",
+        description: "Create, accept, and delete a credential. The amendment is enabled.",
+      },
+      {
+        href: "/delegate/",
+        label: "Delegate",
+        description: "DelegateSet and a delegated Payment. PermissionDelegationV1_1 is enabled.",
+      },
+      {
+        href: "/sponsorship/",
+        label: "Sponsorship",
+        description: "Sponsor amendment is not enabled. No transaction to submit.",
+      },
     ],
   },
   {

@@ -340,4 +340,365 @@ response = submit_and_wait(prepared, client, wallet, autofill=False)
 print(response.result["meta"]["TransactionResult"])
 `,
   },
+  {
+    id: "amm-create",
+    title: "AMMCreate",
+    description:
+      "Creates a pool for two assets and pays the creator LP tokens. TradingFee is in units of 1/100,000, so 500 is 0.5% and 1000 is the 1% maximum. Fund both sides with similar value. There is no AMMSwap transaction.",
+    javascript: `import { Client, xrpToDrops } from "xrpl";
+
+const client = new Client("wss://s.altnet.rippletest.net:51233");
+await client.connect();
+const { wallet } = await client.fundWallet();
+
+const prepared = await client.autofill({
+  TransactionType: "AMMCreate",
+  Account: wallet.address,
+  Amount: xrpToDrops("50"),
+  Amount2: { currency: "USD", issuer: issuer.address, value: "50" },
+  TradingFee: 500,
+});
+const result = await client.submitAndWait(prepared, { wallet, autofill: false });
+console.log(result.result.meta.TransactionResult);
+await client.disconnect();
+`,
+    python: `from xrpl.clients import JsonRpcClient
+from xrpl.models.amounts import IssuedCurrencyAmount
+from xrpl.models.transactions import AMMCreate
+from xrpl.transaction import autofill, submit_and_wait
+from xrpl.utils import xrp_to_drops
+from xrpl.wallet import generate_faucet_wallet
+
+client = JsonRpcClient("https://s.altnet.rippletest.net:51234")
+wallet = generate_faucet_wallet(client)
+create = AMMCreate(
+    account=wallet.address,
+    amount=xrp_to_drops(50),
+    amount2=IssuedCurrencyAmount(currency="USD", issuer=issuer.address, value="50"),
+    trading_fee=500,
+)
+response = submit_and_wait(autofill(create, client), client, wallet, autofill=False)
+print(response.result["meta"]["TransactionResult"])
+`,
+  },
+  {
+    id: "amm-deposit",
+    title: "AMMDeposit and AMMWithdraw",
+    description:
+      "Deposit and withdraw name the pool with Asset and Asset2, not with amounts. tfTwoAsset adds both sides. Withdraw returns LP tokens in LPTokenIn. Read the LP token currency and issuer from amm_info before you withdraw. Both assets must be XRP or a trust-line currency. MPTs are not pool assets.",
+    javascript: `import { AMMDepositFlags, AMMWithdrawFlags, xrpToDrops } from "xrpl";
+
+const deposit = {
+  TransactionType: "AMMDeposit",
+  Account: wallet.address,
+  Asset: { currency: "XRP" },
+  Asset2: { currency: "USD", issuer: issuer.address },
+  Amount: xrpToDrops("10"),
+  Amount2: { currency: "USD", issuer: issuer.address, value: "10" },
+  Flags: AMMDepositFlags.tfTwoAsset,
+};
+
+const withdraw = {
+  TransactionType: "AMMWithdraw",
+  Account: wallet.address,
+  Asset: { currency: "XRP" },
+  Asset2: { currency: "USD", issuer: issuer.address },
+  LPTokenIn: { currency: lp.currency, issuer: lp.issuer, value: "5" },
+  Flags: AMMWithdrawFlags.tfLPToken,
+};
+`,
+    python: `from xrpl.models.amounts import IssuedCurrencyAmount
+from xrpl.models.currencies import IssuedCurrency, XRP
+from xrpl.models.transactions import (
+    AMMDeposit,
+    AMMDepositFlag,
+    AMMWithdraw,
+    AMMWithdrawFlag,
+)
+from xrpl.utils import xrp_to_drops
+
+deposit = AMMDeposit(
+    account=wallet.address,
+    asset=XRP(),
+    asset2=IssuedCurrency(currency="USD", issuer=issuer.address),
+    amount=xrp_to_drops(10),
+    amount2=IssuedCurrencyAmount(currency="USD", issuer=issuer.address, value="10"),
+    flags=AMMDepositFlag.TF_TWO_ASSET,
+)
+withdraw = AMMWithdraw(
+    account=wallet.address,
+    asset=XRP(),
+    asset2=IssuedCurrency(currency="USD", issuer=issuer.address),
+    lp_token_in=IssuedCurrencyAmount(currency=lp_currency, issuer=lp_issuer, value="5"),
+    flags=AMMWithdrawFlag.TF_LP_TOKEN,
+)
+`,
+  },
+  {
+    id: "amm-swap",
+    title: "Swap through a Payment",
+    description:
+      "The pool fills a cross-currency Payment or an OfferCreate. This sample is the Payment path: find a path, set SendMax, and deliver the other asset. Check the receiver's trust line first or the result is tecPATH_DRY.",
+    javascript: `import { xrpToDrops } from "xrpl";
+
+const paths = await client.request({
+  command: "ripple_path_find",
+  source_account: wallet.address,
+  destination_account: destination,
+  destination_amount: { currency: "USD", issuer: issuer.address, value: "5" },
+});
+const alternative = paths.result.alternatives[0];
+
+const prepared = await client.autofill({
+  TransactionType: "Payment",
+  Account: wallet.address,
+  Destination: destination,
+  Amount: { currency: "USD", issuer: issuer.address, value: "5" },
+  SendMax: xrpToDrops("20"),
+  Paths: alternative.paths_computed,
+});
+await client.submitAndWait(prepared, { wallet, autofill: false });
+`,
+    python: `from decimal import Decimal
+from xrpl.models.amounts import IssuedCurrencyAmount
+from xrpl.models.requests import RipplePathFind
+from xrpl.models.transactions import Payment
+from xrpl.transaction import autofill, submit_and_wait
+from xrpl.utils import xrp_to_drops
+
+found = client.request(
+    RipplePathFind(
+        source_account=wallet.address,
+        destination_account=destination,
+        destination_amount=IssuedCurrencyAmount(
+            currency="USD", issuer=issuer.address, value="5"
+        ),
+    )
+)
+payment = Payment(
+    account=wallet.address,
+    destination=destination,
+    amount=IssuedCurrencyAmount(currency="USD", issuer=issuer.address, value="5"),
+    send_max=xrp_to_drops(Decimal("20")),
+    paths=found.result["alternatives"][0]["paths_computed"],
+)
+submit_and_wait(autofill(payment, client), client, wallet, autofill=False)
+`,
+  },
+  {
+    id: "escrow-samples",
+    title: "EscrowCreate, EscrowFinish, EscrowCancel",
+    description:
+      "FinishAfter and CancelAfter are seconds since 2000-01-01 UTC. Finish pays the destination after FinishAfter. Cancel returns the XRP to the creator after CancelAfter. Owner is the creator. OfferSequence is the Sequence of the EscrowCreate.",
+    javascript: `import { isoTimeToRippleTime, xrpToDrops } from "xrpl";
+
+const finishAfter = isoTimeToRippleTime(new Date(Date.now() + 60_000).toISOString());
+const cancelAfter = isoTimeToRippleTime(new Date(Date.now() + 3600_000).toISOString());
+
+const create = {
+  TransactionType: "EscrowCreate",
+  Account: wallet.address,
+  Destination: destination,
+  Amount: xrpToDrops("10"),
+  FinishAfter: finishAfter,
+  CancelAfter: cancelAfter,
+};
+const finish = {
+  TransactionType: "EscrowFinish",
+  Account: wallet.address,
+  Owner: wallet.address,
+  OfferSequence: createSequence,
+};
+const cancel = {
+  TransactionType: "EscrowCancel",
+  Account: wallet.address,
+  Owner: wallet.address,
+  OfferSequence: createSequence,
+};
+`,
+    python: `from datetime import datetime, timedelta, timezone
+from xrpl.models.transactions import EscrowCancel, EscrowCreate, EscrowFinish
+from xrpl.utils import datetime_to_ripple_time, xrp_to_drops
+
+now = datetime.now(timezone.utc)
+create = EscrowCreate(
+    account=wallet.address,
+    destination=destination,
+    amount=xrp_to_drops(10),
+    finish_after=datetime_to_ripple_time(now + timedelta(minutes=1)),
+    cancel_after=datetime_to_ripple_time(now + timedelta(hours=1)),
+)
+finish = EscrowFinish(
+    account=wallet.address,
+    owner=wallet.address,
+    offer_sequence=create_sequence,
+)
+cancel = EscrowCancel(
+    account=wallet.address,
+    owner=wallet.address,
+    offer_sequence=create_sequence,
+)
+`,
+  },
+  {
+    id: "multisig-sample",
+    title: "SignerListSet, then a quorum Payment",
+    description:
+      "Installs a list that needs weight 2, then two signers each sign the same Payment. The account itself is not a signer. autofill is given the signer count so the fee covers both signatures. The combined blob is what gets submitted.",
+    javascript: `import { multisign, xrpToDrops } from "xrpl";
+
+const list = {
+  TransactionType: "SignerListSet",
+  Account: wallet.address,
+  SignerQuorum: 2,
+  SignerEntries: [
+    { SignerEntry: { Account: signerA.address, SignerWeight: 1 } },
+    { SignerEntry: { Account: signerB.address, SignerWeight: 1 } },
+  ],
+};
+await client.submitAndWait(await client.autofill(list), { wallet, autofill: false });
+
+const payment = await client.autofill(
+  {
+    TransactionType: "Payment",
+    Account: wallet.address,
+    Destination: destination,
+    Amount: xrpToDrops("1"),
+  },
+  2,
+);
+const blob = multisign([
+  signerA.sign(payment, true).tx_blob,
+  signerB.sign(payment, true).tx_blob,
+]);
+await client.submitAndWait(blob);
+`,
+    python: `from xrpl.models.transactions import Payment, SignerEntry, SignerListSet
+from xrpl.transaction import autofill, multisign, sign, submit, submit_and_wait
+from xrpl.utils import xrp_to_drops
+
+submit_and_wait(
+    autofill(
+        SignerListSet(
+            account=wallet.address,
+            signer_quorum=2,
+            signer_entries=[
+                SignerEntry(account=signer_a.address, signer_weight=1),
+                SignerEntry(account=signer_b.address, signer_weight=1),
+            ],
+        ),
+        client,
+    ),
+    client,
+    wallet,
+    autofill=False,
+)
+prepared = autofill(
+    Payment(account=wallet.address, destination=destination, amount=xrp_to_drops(1)),
+    client,
+    2,
+)
+combined = multisign(
+    prepared,
+    [sign(prepared, signer_a, multisign=True), sign(prepared, signer_b, multisign=True)],
+)
+submit(combined, client)
+`,
+  },
+  {
+    id: "mpt-sample",
+    title: "MPT issuance and a Payment",
+    description:
+      "MPTokenIssuanceCreate defines the token. MPTokenAuthorize is the holder opt-in. The issuer then sends a Payment with an MPT amount. That Payment is how supply is issued. There is no MPTokenMint. DEX and AMM trading need MPTokensV2, which is not enabled, so this sample stops at the transfer.",
+    javascript: `import { Client, MPTokenIssuanceCreateFlags } from "xrpl";
+
+const client = new Client("wss://s.altnet.rippletest.net:51233");
+await client.connect();
+const { wallet: issuer } = await client.fundWallet();
+const { wallet: holder } = await client.fundWallet();
+
+const created = await client.submitAndWait(
+  await client.autofill({
+    TransactionType: "MPTokenIssuanceCreate",
+    Account: issuer.address,
+    Flags: MPTokenIssuanceCreateFlags.tfMPTCanTransfer,
+    MaximumAmount: "1000000",
+  }),
+  { wallet: issuer, autofill: false },
+);
+const issuanceId = created.result.meta.mpt_issuance_id;
+
+await client.submitAndWait(
+  await client.autofill({
+    TransactionType: "MPTokenAuthorize",
+    Account: holder.address,
+    MPTokenIssuanceID: issuanceId,
+  }),
+  { wallet: holder, autofill: false },
+);
+
+await client.submitAndWait(
+  await client.autofill({
+    TransactionType: "Payment",
+    Account: issuer.address,
+    Destination: holder.address,
+    Amount: { mpt_issuance_id: issuanceId, value: "100" },
+  }),
+  { wallet: issuer, autofill: false },
+);
+await client.disconnect();
+`,
+    python: `from xrpl.clients import JsonRpcClient
+from xrpl.models.amounts import MPTAmount
+from xrpl.models.transactions import (
+    MPTokenAuthorize,
+    MPTokenIssuanceCreate,
+    MPTokenIssuanceCreateFlag,
+    Payment,
+)
+from xrpl.transaction import autofill, submit_and_wait
+from xrpl.wallet import generate_faucet_wallet
+
+client = JsonRpcClient("https://s.altnet.rippletest.net:51234")
+issuer = generate_faucet_wallet(client)
+holder = generate_faucet_wallet(client)
+
+created = submit_and_wait(
+    autofill(
+        MPTokenIssuanceCreate(
+            account=issuer.address,
+            flags=MPTokenIssuanceCreateFlag.TF_MPT_CAN_TRANSFER,
+            maximum_amount="1000000",
+        ),
+        client,
+    ),
+    client,
+    issuer,
+    autofill=False,
+)
+issuance_id = created.result["meta"]["mpt_issuance_id"]
+submit_and_wait(
+    autofill(
+        MPTokenAuthorize(account=holder.address, mptoken_issuance_id=issuance_id),
+        client,
+    ),
+    client,
+    holder,
+    autofill=False,
+)
+submit_and_wait(
+    autofill(
+        Payment(
+            account=issuer.address,
+            destination=holder.address,
+            amount=MPTAmount(mpt_issuance_id=issuance_id, value="100"),
+        ),
+        client,
+    ),
+    client,
+    issuer,
+    autofill=False,
+)
+`,
+  },
 ] as const;

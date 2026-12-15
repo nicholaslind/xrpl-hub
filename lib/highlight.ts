@@ -4,6 +4,7 @@ const languageMap = {
   javascript: "javascript",
   python: "python",
   bash: "bash",
+  c: "c",
 } as const;
 
 export async function highlight(code: string, lang: keyof typeof languageMap): Promise<string> {

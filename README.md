@@ -73,6 +73,11 @@ Edit the TypeScript files in `data/`. Do not paste facts into components.
 | `data/confidential.ts` | Confidential-transfer status and Batch |
 | `data/ledger.ts` | Ledger entry types |
 | `data/api.ts` | Public API method index |
+| `data/hooks.ts` | Xahau Hooks page |
+| `data/did.ts` | DIDSet and DIDDelete |
+| `data/credentials.ts` | Credential create, accept, delete |
+| `data/delegate.ts` | DelegateSet and a delegated payment |
+| `data/sponsorship.ts` | SponsorshipSet fields; amendment not enabled |
 
 Where a library version was not provided, the table says `see repo`. Do not invent versions, vote counts, or URLs.
 
@@ -97,3 +102,8 @@ After editing, run `npm run build` and check the page that reads that file.
 15. `/confidential/` Confidential transfers and batch
 16. `/ledger/` Ledger objects
 17. `/api/` API methods
+18. `/hooks/` Hooks on Xahau
+19. `/did/` DID
+20. `/credentials/` Credentials
+21. `/delegate/` Delegate
+22. `/sponsorship/` Sponsorship

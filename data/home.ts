@@ -175,4 +175,34 @@ export const sections = [
     title: "API methods",
     text: "Account, ledger, transaction, path, subscription, and server commands, with the common ones marked.",
   },
+  {
+    index: "17",
+    href: "/hooks/",
+    title: "Hooks",
+    text: "Xahau, not XRPL mainnet. C compiled to one wasm module, installed with SetHook. xrpl.js has no SetHook.",
+  },
+  {
+    index: "18",
+    href: "/did/",
+    title: "DID",
+    text: "DIDSet and DIDDelete. Enabled on mainnet. Document, data, and URI are hex.",
+  },
+  {
+    index: "19",
+    href: "/credentials/",
+    title: "Credentials",
+    text: "CredentialCreate, CredentialAccept, and CredentialDelete. Enabled on mainnet. Not valid until the subject accepts.",
+  },
+  {
+    index: "20",
+    href: "/delegate/",
+    title: "Delegate",
+    text: "DelegateSet grants Payment permission. The delegate signs with Account set to the granting account.",
+  },
+  {
+    index: "21",
+    href: "/sponsorship/",
+    title: "Sponsorship",
+    text: "The Sponsor amendment is not enabled. The page describes SponsorshipSet and does not include a transaction to submit.",
+  },
 ] as const;
