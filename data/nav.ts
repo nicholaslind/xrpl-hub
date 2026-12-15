@@ -86,6 +86,11 @@ export const navGroups: NavGroup[] = [
         label: "Credentials",
         description: "Create, accept, and delete a credential. The amendment is enabled.",
       },
+      {
+        href: "/delegate/",
+        label: "Delegate",
+        description: "DelegateSet and a delegated Payment. PermissionDelegationV1_1 is enabled.",
+      },
     ],
   },
   {

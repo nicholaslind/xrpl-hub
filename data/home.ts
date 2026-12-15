@@ -193,4 +193,10 @@ export const sections = [
     title: "Credentials",
     text: "CredentialCreate, CredentialAccept, and CredentialDelete. Enabled on mainnet. Not valid until the subject accepts.",
   },
+  {
+    index: "20",
+    href: "/delegate/",
+    title: "Delegate",
+    text: "DelegateSet grants Payment permission. The delegate signs with Account set to the granting account.",
+  },
 ] as const;
