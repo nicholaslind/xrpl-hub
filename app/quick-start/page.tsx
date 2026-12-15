@@ -53,7 +53,7 @@ export default function QuickStartPage() {
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-mist-300">
           The snippets below call the faucet for you. To fund an existing address in the browser, use the{" "}
           <a
-            href="https://faucet.altnet.rippletest.net/"
+            href="https://xrpl.org/resources/dev-tools/xrp-faucets"
             className="text-mist-50 underline decoration-white/20 underline-offset-4"
           >
             testnet faucet

@@ -8,7 +8,7 @@ export const javascriptPayment = `import { Client, xrpToDrops } from "xrpl";
 const client = new Client("wss://s.altnet.rippletest.net:51233");
 await client.connect();
 
-// Funds a new account from the testnet faucet.
+// Funds a new account. Browser faucet: https://xrpl.org/resources/dev-tools/xrp-faucets
 const { wallet } = await client.fundWallet();
 
 const prepared = await client.autofill({
@@ -38,7 +38,7 @@ from xrpl.wallet import generate_faucet_wallet
 
 client = JsonRpcClient("https://s.altnet.rippletest.net:51234")
 
-# Funds a new account from the testnet faucet.
+# Funds a new account. Browser faucet: https://xrpl.org/resources/dev-tools/xrp-faucets
 wallet = generate_faucet_wallet(client)
 
 payment = Payment(
@@ -64,7 +64,7 @@ export const steps = [
   {
     n: "02",
     title: "Fund a wallet from the testnet faucet",
-    body: "xrpl.js Client.fundWallet and xrpl-py generate_faucet_wallet request funds from the testnet faucet. You can also open the faucet in a browser. Devnet is also available.",
+    body: "xrpl.js Client.fundWallet and xrpl-py generate_faucet_wallet fund a new testnet account. To fund an existing address in the browser, use https://xrpl.org/resources/dev-tools/xrp-faucets (Testnet and Devnet).",
   },
   {
     n: "03",

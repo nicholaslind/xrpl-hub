@@ -191,7 +191,7 @@ xrp = drops_to_xrp(drops)`,
     category: "Networks",
     summary: "Use testnet for everything. Only connect to mainnet in production.",
     body: [
-      "Fund wallets from the testnet faucet (https://faucet.altnet.rippletest.net/). Devnet is also available. The Quick Start endpoints are testnet on purpose.",
+      "Fund wallets with client.fundWallet or generate_faucet_wallet. The browser faucet for Testnet and Devnet is https://xrpl.org/resources/dev-tools/xrp-faucets. The Quick Start WebSocket and JSON-RPC hosts are testnet on purpose.",
     ],
     wrong: [
       {
