@@ -175,4 +175,10 @@ export const sections = [
     title: "API methods",
     text: "Account, ledger, transaction, path, subscription, and server commands, with the common ones marked.",
   },
+  {
+    index: "17",
+    href: "/hooks/",
+    title: "Hooks",
+    text: "Xahau, not XRPL mainnet. C compiled to one wasm module, installed with SetHook. xrpl.js has no SetHook.",
+  },
 ] as const;

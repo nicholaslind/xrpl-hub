@@ -71,6 +71,11 @@ export const navGroups: NavGroup[] = [
         label: "Confidential & batch",
         description: "Confidential transfers are not live. Batch has been enabled since Oct 9, 2026.",
       },
+      {
+        href: "/hooks/",
+        label: "Hooks",
+        description: "Xahau only. C compiled to WebAssembly. Not on XRPL mainnet.",
+      },
     ],
   },
   {
