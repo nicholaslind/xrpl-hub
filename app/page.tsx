@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { CodeBlock } from "@/components/CodeBlock";
+import { CopyButton } from "@/components/CopyButton";
+import { donationAddress } from "@/data/about";
 import { amendmentTeaser, heroSnippet, officialResources, paths, sections } from "@/data/home";
 
 export default function HomePage() {
@@ -36,7 +38,14 @@ export default function HomePage() {
             </a>
           </div>
         </div>
-        <CodeBlock code={heroSnippet} lang="javascript" label="testnet · fundWallet" />
+        <p className="flex min-w-0 flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center font-mono text-sm text-mist-400 lg:col-span-2 lg:row-start-2 lg:flex-nowrap">
+          <span className="shrink-0">Donation —</span>
+          <span className="min-w-0 break-all text-mist-200">{donationAddress}</span>
+          <CopyButton text={donationAddress} />
+        </p>
+        <div className="min-w-0 lg:col-start-2 lg:row-start-1">
+          <CodeBlock code={heroSnippet} lang="javascript" label="testnet · fundWallet" />
+        </div>
       </section>
 
       <section className="mt-14" aria-labelledby="paths-heading">

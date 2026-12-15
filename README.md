@@ -66,7 +66,7 @@ Edit the TypeScript files in `data/`. Do not paste facts into components.
 | `data/amendments.ts` | Amendment status board |
 | `data/tools.ts` | Faucets, explorers, starters, office hours |
 | `data/community.ts` | Discord channels, GitHub orgs, academy, grants |
-| `data/about.ts` | About copy and the sponsorship placeholder |
+| `data/about.ts` | About copy and the donation address |
 | `data/nfts.ts` | NFT lifecycle, flags, and gotchas |
 | `data/amm.ts` | AMM create, deposit, withdraw, swaps, LP tokens |
 | `data/escrow.ts` | Escrow, payment channels, and checks |

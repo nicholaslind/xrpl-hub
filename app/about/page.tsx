@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CopyButton } from "@/components/CopyButton";
 import { PageHeader } from "@/components/PageHeader";
 import { about } from "@/data/about";
 import { nav } from "@/data/nav";
@@ -54,9 +55,14 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <section className="mt-8 max-w-3xl rounded-xl border border-dashed border-white/20 p-5">
-        <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-mist-500">Sponsorship placeholder</h2>
-        <p className="mt-3 text-sm leading-relaxed text-mist-300">{about.sponsorship}</p>
+      <section className="mt-8 max-w-3xl rounded-xl border border-white/10 p-5">
+        <h2 className="text-lg font-medium text-mist-50">Donate</h2>
+        <div className="mt-4 flex min-w-0 items-start gap-3">
+          <p className="min-w-0 flex-1 break-all font-mono text-sm leading-relaxed text-mist-50">{about.donation.address}</p>
+          <CopyButton text={about.donation.address} />
+        </div>
+        <p className="mt-4 text-sm leading-relaxed text-mist-300">{about.donation.tagNote}</p>
+        <p className="mt-2 text-sm leading-relaxed text-mist-300">{about.donation.reserveNote}</p>
       </section>
     </article>
   );
