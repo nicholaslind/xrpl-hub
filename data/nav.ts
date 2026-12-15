@@ -76,6 +76,11 @@ export const navGroups: NavGroup[] = [
         label: "Hooks",
         description: "Xahau only. C compiled to WebAssembly. Not on XRPL mainnet.",
       },
+      {
+        href: "/did/",
+        label: "DID",
+        description: "DIDSet and DIDDelete. The DID amendment is enabled.",
+      },
     ],
   },
   {

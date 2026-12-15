@@ -181,4 +181,10 @@ export const sections = [
     title: "Hooks",
     text: "Xahau, not XRPL mainnet. C compiled to one wasm module, installed with SetHook. xrpl.js has no SetHook.",
   },
+  {
+    index: "18",
+    href: "/did/",
+    title: "DID",
+    text: "DIDSet and DIDDelete. Enabled on mainnet. Document, data, and URI are hex.",
+  },
 ] as const;
