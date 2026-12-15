@@ -52,6 +52,11 @@ export const navGroups: NavGroup[] = [
         description: "OfferCreate and OfferCancel. Partial fills, IOC, FOK, tecKILLED.",
       },
       {
+        href: "/tickets/",
+        label: "Tickets",
+        description: "TicketCreate and TicketSequence with Sequence 0.",
+      },
+      {
         href: "/amm/",
         label: "AMM",
         description: "Create a pool, deposit, withdraw, and swap without an AMMSwap transaction.",

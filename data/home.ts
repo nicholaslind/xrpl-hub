@@ -140,6 +140,12 @@ export const sections = [
     text: "OfferCreate and OfferCancel. Limit orders, partial fills, IOC and FOK, tecKILLED and tecUNFUNDED_OFFER.",
   },
   {
+    index: "23",
+    href: "/tickets/",
+    title: "Tickets",
+    text: "TicketCreate reserves sequence numbers. Later transactions set TicketSequence and Sequence 0 so they can land out of order.",
+  },
+  {
     index: "10",
     href: "/amm/",
     title: "AMM",
