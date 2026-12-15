@@ -39,6 +39,10 @@ export default function HomePage() {
         <CodeBlock code={heroSnippet} lang="javascript" label="testnet · fundWallet" />
       </section>
 
+      <p className="mt-10 text-center font-mono text-xs text-mist-500">
+        Donation — <span className="text-mist-300">rJMxqGCr7JapJDA7T9BvpHK61wcX2BA7S3</span>
+      </p>
+
       <section className="mt-14" aria-labelledby="paths-heading">
         <div className="mb-4 flex items-end justify-between gap-4">
           <h2 id="paths-heading" className="text-lg font-medium text-mist-50">
@@ -100,7 +104,7 @@ export default function HomePage() {
         </h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {officialResources.map((resource) => (
-            <li key={resource.href}>
+            <li key={resource.href}
               <a
                 href={resource.href}
                 className="block h-full rounded-xl border border-white/10 p-4 hover:border-white/25"

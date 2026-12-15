@@ -6,8 +6,8 @@ import { nav } from "@/data/nav";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "xrpl-hub is an independent community resource, not affiliated with Ripple or the XRPL Foundation.",
-};
+  description: "xrpldev is an independent community resource, not affiliated with Ripple or the XRPL Foundation.",
+}
 
 export default function AboutPage() {
   return (
@@ -23,7 +23,7 @@ export default function AboutPage() {
         <h2 className="text-lg font-medium text-mist-50">What is on the hub</h2>
         <ul className="mt-3 space-y-2 text-sm text-mist-300">
           {nav.map((item) => (
-            <li key={item.href}>
+            <li key={item.href}
               <Link href={item.href} className="text-mist-50 underline decoration-white/20 underline-offset-4">
                 {item.label}
               </Link>
@@ -54,9 +54,13 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <section className="mt-8 max-w-3xl rounded-xl border border-dashed border-white/20 p-5">
-        <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-mist-500">Sponsorship placeholder</h2>
-        <p className="mt-3 text-sm leading-relaxed text-mist-300">{about.sponsorship}</p>
+      <section className="mt-8 max-w-3xl rounded-xl border border-signal/40 bg-signal/5 p-5">
+        <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Donate</h2>
+        <p className="mt-3 text-sm leading-relaxed text-mist-300">
+          Support this hub with XRP. Plain address, no destination tag required.
+        </p>
+        <p className="mt-3 break-all font-mono text-sm text-mist-50">rJMxqGCr7JapJDA7T9BvpHK61wcX2BA7S3</p>
+        <p className="mt-2 text-xs text-mist-400">Minimum 1 XRP reserve applies to receiving accounts.</p>
       </section>
     </article>
   );
